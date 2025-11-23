@@ -1,0 +1,232 @@
+\documentclass[12pt, a4paper]{article} % ajustar as margens
+\usepackage{graphicx} % Required for inserting images
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb} % símbolos matemáticos \mathbb
+\usepackage{amsthm}  % ambientes de prova e teoremas
+\usepackage[a4paper, margin=2.5cm]{geometry} % Margens mais agradáveis
+\usepackage{indentfirst} % Indenta o primeiro parágrafo de uma seção
+\usepackage{mdframed} % texto cinza da definição
+\definecolor{mycolor}{rgb}{0,0,0}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{caption}
+\theoremstyle{definition}
+\newtheorem{exercicio}{Exercício}
+\newtcolorbox{solucao}[1][]{
+	enhanced,
+	breakable,
+	colback=pink!15!white,  
+	colframe=pink!90!black,
+	fonttitle=\bfseries,
+	title=Solução,
+	boxrule=0.4pt,
+	arc=0pt,
+	outer arc=0pt,
+	coltitle=black
+}
+
+\title{Lista 4 - Cálculo 2}
+\author{Lisandra Menezes Fagundes}
+\date{25 de Setembro de 2025}
+
+\begin{document}
+
+\maketitle
+
+\begin{exercicio}
+    (Extra) Ilustre o campo escalar do exemplo do texto $f:\mathbb{R}^2\rightarrow{\mathbb{R}}$ dado por
+    $$f(u,v)=\dfrac{u^2-v^2}{u^2+v^2}$$
+    incluindo os caminhos que levam à conclusão de que o limite quando $(u,v)\rightarrow(0,0)$ não existe.
+\end{exercicio}
+
+\begin{solucao}
+Esse é o campo escalar de $f$:
+\begin{center}
+	\includegraphics[width=0.25\textwidth]{geogebra_ex1comcaminhos.png}
+	\captionof{figure}{Gráfico gerado pelo GeoGebra}
+\end{center}
+Os caminhos que levam à conclusão de que o limite não existe são as retas pretas do gráfico. Esses caminhos são:
+$$C_1=\{(u,v)|v=0\}$$
+$$C_2=\{(u,v)|u=0\}$$
+$$C_3=\{(u,v)|u=v\}$$
+Em $C_1$, o caminho tende a 1, em $C_2$, o caminho tende a -1, e em $C_3$, o caminho tende a 0.
+Portanto, podemos concluir que esse limite não existe.
+
+\end{solucao}
+
+\begin{exercicio}
+    (Importante) Demonstrar a propriedade operatória do limite da soma de campos vetoriais. (Baseie-se na demonstração feita no texto para o produto escalar de campos vetoriais)
+\end{exercicio}
+\begin{solucao}
+    Sejam $F:U\subseteq \mathbb{R}^n\to\mathbb{R}^m$ e $G:V\subseteq \mathbb{R}^n\to\mathbb{R}^m$ tais que $\lim_{x \to x_0}F(x)=F_0$ e $\lim_{x \to x_0}G(x)=G_0$, queremos provar que:
+    $$\lim_{x\to x_0}[F(x)+G(x)]=F_0+G_0$$
+    Para isso, seja $F(x)=(F_1(x),\dots,F_m(x)$ e $G(x)=(G_1(x),\dots,G_m(x)$, logo:
+    \begin{align*}
+        \lim_{x\to x_0}[F(x)+G(x)] \\
+        =\lim_{x\to x_0}(F_1(x)+G_1(x), \dots, F_m(x)+G_m(x))
+    \end{align*}
+    Pela propriedade do limite da soma de campos escalares (pg. 42 das notas de aula):
+    \begin{align*}
+        \lim_{x\to x_0}F(x)+G(x)=[\lim_{x\to x_0}(F_1(x)+G_1(x)),\dots, \lim_{x\to x_0}(F_m(x)+G_m(x)) ] \\
+        = \lim_{x\to x_0}F(x)+G(x)=(\lim_{x\to x_0} F_1(x)+ \lim_{x\to x_0}G_1(x)),\dots, \lim_{x\to x_0} F_m(x)+ \lim_{x\to x_0}G_m(x))
+    \end{align*}
+    Pela propriedade $F_0=(F_{01}, \dots, F_{0m})\implies\lim_{x\to x_0}F_i(x)=F_{0i} \forall j=1,\dots, m$, demonstrada na página 43 das notas de aula, temos:
+    \begin{align*}
+        \lim_{x\to x_0}F(x)+G(x)=(\lim_{x\to x_0} F_1(x)+ \lim_{x\to x_0}G_1(x)),\dots, \lim_{x\to x_0} F_m(x)+ \lim_{x\to x_0}G_m(x)) \\
+        =(F_{01}+G_{01},\dots, F_{0m}+G_{0m}) \\
+        =(F_{01},\dots,F_{0m})+(G_{01},\dots, G_{0m}) \\
+        =F_0+G_0
+    \end{align*}
+
+\end{solucao}
+
+\begin{exercicio}
+    Exercício 6 da seção 8.5 do Apostol: \\
+    Se $(x,y)\neq (0,0)$, seja $f(x,y)=(x^2-y^2)/(x^2+y^2)$. Determinar o limite de $f(x,y)$ quando $(x,y)\to (0,0)$ ao longo da reta $y=mx$. É possível definir $f(0,0)$ de modo que $f$ seja contínua em (0,0)?
+\end{exercicio}
+
+\begin{solucao}
+    Se $y=mx$, então $f(x,y)=f(x,mx)=\dfrac{x^2-m^2x^2}{x^2+m^2x^2}=\dfrac{x^2(1-m^2)}{x^2(1+m^2)}=\dfrac{1-m^2}{1+m^2}$
+    Portanto, $\lim_{(x,y)\to(0,0)}$ depende somente do valor de $m$, podendo esse limite assumir infinitos valores quando $(x,y)$ tende a $(0,0)$, tendo sido isso demonstrado para $m=1$ e $m=0$ no exercício 1.
+    Além disso, podemos ter uma reta $x=ny$, de modo que temos:
+    \begin{align*}
+        f(x,y)=f(ny,y)=\dfrac{n^2y^2-y^2}{n^2y^2+y^2}=\dfrac{n^2-1}{n^2+1} \\
+        \lim_{(ny,y)\to(0,0)}=\dfrac{n^2-1}{n^2+1}
+    \end{align*}
+    O que também foi demonstrado no exercício 1, para $n=0$.
+    Portanto, não é possível definir $f(0,0)$ de modo que $f$ seja contínua em $(0,0)$, pois toda vizinhança de $(0,0)$ contém pontos $x$ tais que os valores de $f(x)$ diferem uns dos outros, portanto, a função não é contínua em (0,0).
+\end{solucao}
+
+\begin{exercicio}
+    Exercício 6 da seção 8.5 do Apostol: \\
+    Se $f(x,y)=[\sin(x^2+y^2)]/(x^2+y^2)$ quando $(x,y)\neq(0,0)$, como deve ser definida $f(0,0)$ para que $f$ seja contínua na origem?
+\end{exercicio}
+\begin{solucao}
+    Para que $f$ seja contínua na origem, devemos ter:
+    $$f(0,0)=\lim_{(x,y)\to (0,0)}\dfrac{\sin(x^2+y^2)}{x^2+y^2}$$
+    Seja $r=x^2+y^2$, então queremos:
+    $$f(0,0)=\lim_{r\to 0_+}\dfrac{\sin r}{r}$$
+    Pelo teorema do confronto, sabemos que, como $\cos(x)\leq\dfrac{\sin(x)}{x}\leq1$ para $x\in(-\pi/2, \pi/2)$ e $\lim_{x\to 0}\cos(x)=\lim_{x\to 0}1=1$, então:
+    $$f(0,0)=\lim_{r\to 0_+}\dfrac{\sin r}{r}=1$$
+    $$f(0,0)=\lim_{(x,y)\to (0,0)}\dfrac{\sin (x^2+y^2)}{(x^2+y^2)}=1$$
+    Portanto, para que $f$ seja contínua na origem, devemos definir $f(0,0)=1$
+\end{solucao}
+
+\begin{exercicio}
+    Seção 8.9, Apostol - Cálculo 2. Exercício 4: \\
+    Calcule todas as derivadas parciais de primeira ordem do campo escalar dado: \\
+    $$f(x,y)=x^2+y^2\sin(xy)$$
+\end{exercicio}
+
+\begin{solucao}
+    Derivada parcial de $x$:
+    \begin{align*}
+        \dfrac{\partial f}{\partial x}=\lim_{\lambda\to 0}\dfrac{f((x,y)+\lambda(1,0))-f(x,y)}{\lambda} \\
+        = \lim_{\lambda\to 0}\dfrac{f(x+\lambda,y)-f(x,y)}{\lambda} \\
+        = \lim_{\lambda\to 0}\dfrac{(x+\lambda)^2+y^2\sin(y(x+\lambda))-x^2-y^2\sin(xy)}{\lambda} \\
+        = \lim_{\lambda\to 0}\dfrac{(x+\lambda)^2-x^2+y^2(\sin(xy+y\lambda)-\sin(xy))}{\lambda} \\
+        =\lim_{\lambda\to 0}\dfrac{(x+\lambda)^2-x^2+y^2(\sin(xy)\cos(\lambda y)+\sin(\lambda y)\cos(xy)-\sin(xy))}{\lambda} \\
+        =\lim_{\lambda\to 0}\dfrac{(x+\lambda)^2-x^2+y^2(\sin(xy)+\lambda y\cos(xy)-\sin(xy))}{\lambda} \\
+        =\lim_{\lambda\to 0}\dfrac{x^2+2\lambda x +\lambda^2-x^2+\lambda y^3\cos(xy)}{\lambda} \\
+        = \lim_{\lambda\to 0}\dfrac{2\lambda x +\lambda^2+\lambda y^3\cos(xy)}{\lambda} \\
+        = 2x+y^3\cos(xy)
+    \end{align*}
+    Portanto, partindo da própria definição de derivada parcial, calculamos $\dfrac{\partial f}{\partial x}=2x+y^3\cos(xy)$. Perceba, porém, que esse método equivale a tomar $y$ como uma constante e derivar a função somente em função de $x$, simplificando os cálculos e evitando erros. A partir de agora, vamos calcular as derivadas parciais por meio dessa técnica. \\
+    Derivada parcial de $y$:
+    \begin{align*}
+        \dfrac{\partial f}{\partial y}=2y \cdot \sin(xy)+y^2 \cdot \cos(xy) \cdot x \\
+        =2y\cdot \sin(xy)+xy^2\cos(xy)
+    \end{align*}
+\end{solucao}
+
+\begin{exercicio}
+    Seção 8.9, Apostol - Cálculo 2. Exercício 5: \\
+    Calcule todas as derivadas parciais de primeira ordem do campo escalar dado: \\
+    $$f(x,y)=\sqrt{x^2+y^2}$$
+\end{exercicio}
+
+\begin{solucao}
+    Vamos, novamente, encontrar as derivadas parciais de cada variável tomando as demais como constantes: \\
+    Derivada parcial de $x$:
+    \begin{align*}
+        \dfrac{\partial f}{\partial x}= \dfrac{1}{2\sqrt{x^2+y^2}}\cdot 2x\\
+        =\dfrac{x}{\sqrt{x^2+y^2}}
+    \end{align*}
+    Derivada parcial de $y$:
+    \begin{align*}
+        \dfrac{\partial f}{\partial y}= \dfrac{1}{2\sqrt{x^2+y^2}}\cdot 2y\\
+        =\dfrac{y}{\sqrt{x^2+y^2}}
+    \end{align*}
+\end{solucao}
+
+\textbf{Observação:} exercícios 6, 7 e 8 da mesma seção realizados computacionalmente (.ipynb).
+
+\begin{exercicio}
+    Seção 8.14, Apostol - Cálculo 2. Exercício 1.a: \\
+    Encontre o vetor gradiente em cada ponto em que ele existe para o campo escalar definido pela seguinte equação:
+    $$f(x,y)=x^2+y^2\sin(xy)$$
+\end{exercicio}
+
+\begin{solucao}
+    $$\nabla f=(\dfrac{\partial f}{\partial x}, \dfrac{\partial f}{\partial y})$$
+    Conforme já calculamos no exercício 5 dessa lista, sabemos que:
+    $$ \nabla f(x,y)=(2x+y^3\cos(xy), 2y\sin(xy)+xy^2\cos(xy))$$
+\end{solucao}
+
+\begin{exercicio}
+    Seção 8.14, Apostol - Cálculo 2. Exercício 1.b: \\
+    Encontre o vetor gradiente em cada ponto em que ele existe para o campo escalar definido pela seguinte equação:
+    $$f(x,y)=e^x\cos(y)$$
+\end{exercicio}
+
+\begin{solucao}
+Calculando a derivada parcial de cada variável, temos:
+\begin{align*}
+    \nabla f=(\dfrac{\partial f}{\partial x}, \dfrac{\partial f}{\partial y}) \\
+    =(e^x\cos y, -e^x\sin y)
+\end{align*}
+Porque $(e^x)'=e^x$ e $\cos(y)=-\sin(y)$.
+\end{solucao}
+\textbf{Observação:} exercícios (c) e (d) da mesma seção realizados computacionalmente (.ipynb).
+
+\\
+\begin{exercicio} %%%%%%% FAZERRRRRRRRR
+    Ilustre computacionalmente o Teorema do Valor Médio que
+tem o seguinte enunciado:
+\begin{mdframed}[
+        linecolor=mycolor,
+        linewidth=1 pt,
+        roundcorner= 0.1 pt,
+        backgroundcolor=gray!10 % Cor de fundo cinza claro
+    ]
+    Seja $f: \mathbb{R}^n \to \mathbb{R}$ um campo escalar diferenciável, e $P$ e $Q$ dois pontos de $\mathbb{R}^n$. Então existe um ponto $M$ sobre o segmento de reta que liga os pontos $P$ e $Q$ tal que:
+$$f(Q) - f(P) = \langle \nabla f(M), Q - P \rangle$$ 
+    \end{mdframed}
+\textit{Dica:} Escolha um campo escalar de sua preferência e varie os pontos $P$ e $Q$ de forma
+a ser possível comparar $f(M)$ e $Q-P$.
+
+\end{exercicio}
+\begin{solucao}
+    Realizado computacionalmente no arquivo .ipynb
+\end{solucao}
+\begin{exercicio}
+    (Extra) Seção 8.14, Apostol - Cálculo 2. Exercício 2.a: \\
+Calcular as derivadas direcionais do seguinte campo escalar no ponto e segundo a direção indicada: \\
+$f(x,y,z)=x^2+2y^2+3z^2$ em $(1,1,0)$ na direção de $(1,-1,2)$
+\end{exercicio}
+
+\begin{solucao}
+    Primeiramente, vamos normalizar a direção do vetor: queremos $||d||=1$, logo, fazemos $d=\dfrac{(1,-1,2)}{\sqrt{1^2+(-1)^2+2^2}}=\dfrac{(1,-1,2)}{\sqrt{6}}=(1/\sqrt{6}, -1/\sqrt{6}, 2/\sqrt{6})$. \\
+    Usando o resultado $\dfrac{\partial f}{\partial d}(a)=\nabla f(a) \cdot d$, temos:
+    $$ \dfrac{\partial f}{\partial d}(a) = (2x,4y,6z)\cdot (1/\sqrt{6}, -1/\sqrt{6}, 2/\sqrt{6})$$ \\
+    Como $a=(1,1,0)\to x=1,y=1,z=0$:\\
+    $$ \dfrac{\partial f}{\partial d}(a) = (2,4,0)\cdot (1/\sqrt{6}, -1/\sqrt{6}, 2/\sqrt{6})$$
+    $$ \dfrac{\partial f}{\partial d}(a) = \dfrac{2}{\sqrt{6}}-\dfrac{4}{\sqrt{6}}$$
+    $$ \dfrac{\partial f}{\partial d}(a) = -\dfrac{2}{\sqrt{6}}$$
+
+\end{solucao}
+
+\end{document}

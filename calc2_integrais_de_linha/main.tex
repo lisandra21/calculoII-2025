@@ -1,0 +1,583 @@
+\documentclass[12pt, a4paper]{article} % ajustar as margens
+\usepackage{graphicx} % Required for inserting images
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}% símbolos matemáticos \mathbb
+\usepackage{amsthm}% ambientes de prova e teoremas
+\usepackage[a4paper, margin=2.5cm]{geometry} % Margens mais agradáveis
+\usepackage{indentfirst} % Indenta o primeiro parágrafo de uma seção
+\usepackage{mdframed} % texto cinza da definição
+\definecolor{mycolor}{rgb}{0,0,0}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{caption}
+\theoremstyle{definition}
+\newtheorem{exercicio}{Exercício}
+\newtcolorbox{solucao}[1][]{
+	enhanced,
+	breakable,
+	colback=pink!15!white,
+	colframe=pink!90!black,
+	fonttitle=\bfseries,
+	title=Solução,
+	boxrule=0.4pt,
+	arc=0pt,
+	outer arc=0pt,
+	coltitle=black
+}
+
+\title{Lista Integrais de Linha - Cálculo 2}
+\author{Lisandra Menezes Fagundes}
+\date{Data de entrega: 27 de Outubro de 2025}
+
+\begin{document}
+
+\maketitle
+
+\begin{exercicio}
+    Seção 10.5 Apostol - Exercício 1: Calcule a integral de linha do campo vetorial
+    $$ \mathbf{f}(x, y) = (x^2 - 2xy)\mathbf{i} + (y^2 - 2yx)\mathbf{j} $$
+    ao longo da parábola $y = x^2$, do ponto $(-1, 1)$ ao ponto $(1, 1)$. \\ Desenhar em ambiente computacional o campo e o caminho. Resolver manualmente e computacionalmente a integral de linha. Escolha 2 (ou mais) pontos da curva para indicar ambos os vetores do integrando: tangente da curva e o campo no ponto específico. 
+\end{exercicio}
+\begin{solucao}
+    \textbf{Resolução manual da integral de linha:} \\
+    Primeiramente, vamos parametrizar a parábola, tomando $\alpha(t)=(x(t), y(t))=(t,t^2)$. \\
+    Sabemos que $\alpha(-1)=(-1,1)$ e $\alpha(1)=(1,1)$. \\
+    Pela definição de integral de linha, portanto, calculamos:
+    \begin{align*}
+        \int f \cdot d\alpha
+        &=\int_{-1}^{1}f(\alpha(t))\cdot\alpha'(t)dt \\
+        &= \int_{-1}^{1}f(t,t^2)\cdot(1,2t)dt \\
+        % f(x,y)=(x²-2xy, y²-2yx)
+        &= \int_{-1}^{1}(t^2-2t^3, t^4-2t^3)\cdot(1,2t)dt \\
+        &= \int_{-1}^{1}t^2-2t^3+2t^5-4t^4 dt \\
+        &= \Biggr{[}\dfrac{t^3}{3}-\dfrac{2t^4}{4}+\dfrac{2t^6}{6}-\dfrac{4t^5}{5}\Biggr{]}_{-1}^{1} \\
+        &= 1/3-1/2+1/3-4/5-(-1/3-1/2+1/3+4/5) \\
+        &= \dfrac{2}{3}-\dfrac{8}{5} = -\dfrac{14}{15}
+    \end{align*}
+    \textbf{Escolha dos pontos e cálculo dos vetores do integrando (manual):} \\
+    Vamos tomar os pontos $t_1=-0,5$, $t_2=0$ e $t_3=0,5$. Dessa forma, temos: 
+    \begin{itemize}
+        \item $\alpha(t_1)=(-0,5;0,25)$
+        \item $\alpha(t_2)=(0,0)$
+        \item $\alpha(t_3)=(0,5;0,25)$
+    \end{itemize}
+    % Escolha 2 (ou mais) pontos da curva para indicar ambos os vetores do integrando: tangente da curva e o campo no ponto específico. 
+    Vetores do integrando para $t_1=-0,5$:
+    \begin{itemize}
+        \item Tangente da curva: $\alpha'(t_1)=(1,2t_1)=(1,-1)$
+        \item Campo no ponto específico: $f(\alpha(t_1))=f(-0,5;0,25)=(0,5;0,3125)$
+    \end{itemize}
+    Vetores do integrando para $t_2=0$:
+    \begin{itemize}
+        \item Tangente da curva: $\alpha'(t_2)=(1,2t_2)=(1,0)$
+        \item Campo no ponto específico: $f(\alpha(t_2))=f(0,0)=(0,0)$
+    \end{itemize}
+    Vetores do integrando para $t_3=0,5$:
+    \begin{itemize}
+        \item Tangente da curva: $\alpha'(t_3)=(1,2t_3)=(1,1)$
+        \item Campo no ponto específico: $f(\alpha(t_3))=f(0,5;0,25)=(0;-0,1875)$
+    \end{itemize}
+    \textbf{Desenho feito computacionalmente:}
+    \begin{center}
+    	\includegraphics[width=0.8\textwidth]{Q1_10_5apostol.png}
+    	\captionof{figure}{Desenho do campo e da curva.}
+    \end{center}
+    \textbf{Cálculo computacional da integral de linha:} \\
+    O valor da integral de linha, calculado computacionalmente usando a função scipy.integrate.quad, é: -0.9333, que é uma ótima aproximação para $-\dfrac{14}{15}=-0,93333\dots$
+
+\end{solucao}
+\newpage 
+\begin{exercicio}
+    Seção 10.5 Apostol - Exercício 2 (\textbf{EXTRA}): Calcule a integral de linha do campo vetorial
+    $$f(x, y) = (2a - y)\mathbf{i} + x\mathbf{j}$$
+ao longo da linha definida por
+    $$\alpha(t) = a(t - \sin t)\mathbf{i} + a(1 - \cos t)\mathbf{j}, \quad 0 \le t \le 2\pi$$
+\end{exercicio}
+\begin{solucao}
+    \textbf{Resolução manual da integral de linha:} \\
+    Pela definição de campo vetorial, temos:
+    $$\int f\cdot d\alpha=\int_{0}^{2\pi}f(\alpha(t))\cdot \alpha'(t) dt$$
+    $$=\int_{0}^{2\pi}f(a(t-\sin t), a(1-\cos t))\cdot (a(1-\cos t), a\sin t) dt$$
+    $$=\int_{0}^{2\pi}(2a-a(1-\cos t), a(t-\sin t))(a(1-\cos t), a\sin t)dt$$
+    $$=\int_{0}^{2\pi}(2a-a+a\cos t, a(t-\sin t))(a(1-\cos t), a\sin t)dt$$
+    $$=\int_{0}^{2\pi}(a(1+\cos t), a(t-\sin t))(a(1-\cos t), a\sin t)dt$$
+    $$=\int_{0}^{2\pi}a^2(1-cos^2t)+a^2(t\sin t-\sin^2t) dt$$
+    $$=\int_{0}^{2\pi}a^2(1-cos^2t+t\sin t-\sin^2t) dt$$
+    $$=a^2\int_{0}^{2\pi}t\sin t dt$$
+Resolvendo a integral a partir do método de integração por partes:
+    $$=a^2\int t\sin t dt=a^2(t(-\cos t)-\int t'(-\cos t)dt)$$
+    $$=a^2(t(-\cos t)+\int\cos tdt)$$
+    $$=-a^2t\cos t+a^2\int\cos tdt$$
+    $$=-a^2t\cos t+a^2\sin t + C$$
+Avaliando a integral em seus limites:
+    $$a^2\Biggr[ -t\cos t+\sin t \Biggr]_0^{2\pi}$$
+    $$=a^2\Biggr( -2\pi\cos 2\pi+\sin 2\pi +0\cos0-\sin0 \Biggr)$$
+    $$=-2\pi a^2$$
+Portanto, a integral de linha do campo vetorial ao longo da linha definida é igual a $-2\pi a^2$. \\
+\textbf{Escolha dos pontos e cálculo dos vetores do integrando (manual):} \\
+Vamos tomar os pontos $t_1=0$ e $t_2=\pi$. Dessa forma, temos:
+\begin{itemize}
+    \item $\alpha(t_1) = (a(0 - \sin 0), a(1 - \cos 0)) = (0, 0)$
+    \item $\alpha(t_2) = (a(\pi - \sin \pi), a(1 - \cos \pi)) = (a(\pi - 0), a(1 - (-1))) = (a\pi, 2a)$
+\end{itemize}
+
+% Escolha 2 (ou mais) pontos da curva para indicar ambos os vetores do integrando: 
+% tangente da curva e o campo no ponto específico.
+
+Vetores do integrando para $t_1=0$:
+\begin{itemize}
+    \item Tangente da curva: $\alpha'(t_1)=(a(1-\cos 0), a\sin 0)=(a(1-1), 0) = (0, 0)$
+    \item Campo no ponto específico: $f(\alpha(t_1))=f(0,0)=(2a - 0, 0) = (2a, 0)$
+\end{itemize}
+
+Vetores do integrando para $t_2=\pi$:
+\begin{itemize}
+    \item Tangente da curva: $\alpha'(t_2)=(a(1-\cos \pi), a\sin \pi)=(a(1 - (-1)), a(0)) = (2a, 0)$
+    \item Campo no ponto específico: $f(\alpha(t_2))=f(a\pi, 2a)=(2a - 2a, a\pi) = (0, a\pi)$
+\end{itemize}
+\textbf{Desenho feito computacionalmente:}
+    \begin{center}
+    	\includegraphics[width=0.8\textwidth]{qextra.png}
+    	\captionof{figure}{Desenho do campo e da curva.}
+    \end{center}
+    \textbf{Cálculo computacional da integral de linha:} \\
+    O valor da integral de linha, calculado computacionalmente usando a função scipy.integrate.quad, é: -6.2832, que é uma ótima aproximação para $-2\pi a^2$, com $a=1$.
+    
+\end{solucao}
+\newpage
+\begin{exercicio}
+    Seção 10.5 Apostol - Exercício 4: Calcule a integral de linha do campo vetorial
+    $$ \mathbf{f}(x, y) = (x^2 + y^2)\mathbf{i} + (x^2 - y^2)\mathbf{j} $$
+    ao longo da curva $y = 1-|1-x|$, do ponto $(0, 0)$ ao ponto $(2, 0)$. \\ Desenhar em ambiente computacional o campo e o caminho. Resolver manualmente e computacionalmente a integral de linha. Escolha 2 (ou mais) pontos da curva para indicar ambos os vetores do integrando: tangente da curva e o campo no ponto específico. 
+\end{exercicio}
+\begin{solucao}
+    \textbf{Resolução manual da integral de linha:} \\
+    Primeiramente, analisamos a curva $\mathcal{C}$, que é seccionalmente suave. O "bico" (ponto em que a curva não é derivável) ocorre em $x=1$.
+
+    \begin{enumerate}
+        \item Para $x \le 1$: $y = 1 - (1 - x) = x$.
+        \item Para $x > 1$: $y = 1 - (-(1 - x)) = 1 - (x - 1) = 2 - x$.
+    \end{enumerate}
+
+    O caminho de $(0, 0)$ a $(2, 0)$ deve ser dividido em dois segmentos no ponto $(1, 1)$:
+    \begin{itemize}
+        \item $\mathcal{C}_1$: O segmento de reta $y=x$, de $(0, 0)$ a $(1, 1)$.
+        \item $\mathcal{C}_2$: O segmento de reta $y=2-x$, de $(1, 1)$ a $(2, 0)$.
+    \end{itemize}
+    
+    A integral de linha total é a soma das integrais sobre cada segmento:
+    $$ \int_{\mathcal{C}} f \cdot d\alpha = \int_{\mathcal{C}_1}  f \cdot d\alpha + \int_{\mathcal{C}_2}  f \cdot d\alpha $$
+
+    \textbf{Cálculo para $\mathcal{C}_1$:} \\
+    Parametrizamos $\mathcal{C}_1$ usando $x=t$.
+    $$ \alpha_1(t) = (t, t), \quad \text{para } 0 \le t \le 1 $$
+    O vetor tangente é:
+    $$ \alpha_1'(t) = (1, 1) $$
+    O campo $f$ ao longo de $\mathcal{C}_1$ é:
+    $$ f(\alpha_1(t)) = f(t, t) = (t^2 + t^2)\mathbf{i} + (t^2 - t^2)\mathbf{j} = (2t^2, 0) $$
+    A integral $I_1$ é:
+    $$ I_1 = \int_{0}^{1} f(\alpha_1(t)) \cdot \alpha_1'(t) dt = \int_{0}^{1} (2t^2, 0) \cdot (1, 1) dt $$
+    $$ I_1 = \int_{0}^{1} (2t^2 \cdot 1 + 0 \cdot 1) dt = \int_{0}^{1} 2t^2 dt $$
+    $$ I_1 = \Biggr[ \frac{2t^3}{3} \Biggr]_0^1 = \frac{2}{3} - 0 = \frac{2}{3} $$
+
+    \textbf{Cálculo para $\mathcal{C}_2$:} \\
+    Parametrizamos $\mathcal{C}_2$ usando $x=t$.
+    $$ \alpha_2(t) = (t, 2-t), \quad \text{para } 1 \le t \le 2 $$
+    O vetor tangente é:
+    $$ \alpha_2'(t) = (1, -1) $$
+    O campo $f$ ao longo de $\mathcal{C}_2$ é:
+    $$ f(\alpha_2(t)) = f(t, 2-t) = (t^2 + (2-t)^2)\mathbf{i} + (t^2 - (2-t)^2)\mathbf{j} $$
+    $$ f(\alpha_2(t)) = (t^2 + 4 - 4t + t^2)\mathbf{i} + (t^2 - (4 - 4t + t^2))\mathbf{j} $$
+    $$ f(\alpha_2(t)) = (2t^2 - 4t + 4)\mathbf{i} + (4t - 4)\mathbf{j} $$
+    A integral $I_2$ é:
+    $$ I_2 = \int_{1}^{2} f(\alpha_2(t)) \cdot \alpha_2'(t) dt = \int_{1}^{2} (2t^2 - 4t + 4, 4t - 4) \cdot (1, -1) dt $$
+    $$ I_2 = \int_{1}^{2} [(2t^2 - 4t + 4) \cdot 1 + (4t - 4) \cdot (-1)] dt $$
+    $$ I_2 = \int_{1}^{2} (2t^2 - 4t + 4 - 4t + 4) dt = \int_{1}^{2} (2t^2 - 8t + 8) dt $$
+    $$ I_2 = \Biggr[ \frac{2t^3}{3} - \frac{8t^2}{2} + 8t \Biggr]_1^2 = \Biggr[ \frac{2t^3}{3} - 4t^2 + 8t \Biggr]_1^2 $$
+    Avaliando nos limites:
+    $$ I_2 = \left( \frac{2(2)^3}{3} - 4(2)^2 + 8(2) \right) - \left( \frac{2(1)^3}{3} - 4(1)^2 + 8(1) \right) $$
+    $$ I_2 = \left( \frac{16}{3} - 16 + 16 \right) - \left( \frac{2}{3} - 4 + 8 \right) $$
+    $$ I_2 = \left( \frac{16}{3} \right) - \left( \frac{2}{3} + 4 \right) = \frac{16}{3} - \left( \frac{2}{3} + \frac{12}{3} \right) = \frac{16}{3} - \frac{14}{3} = \frac{2}{3} $$
+
+    {Resultado Final:}
+    $$ \int_{\mathcal{C}} f\cdot d\alpha = I_1 + I_2 = \frac{2}{3} + \frac{2}{3} = \frac{4}{3} $$    
+    \textbf{Escolha dos pontos e cálculo dos vetores do integrando (manual):} \\
+    Tome os pontos $t_1=0,5$ e $t_2=1,5$. Dessa forma, temos:
+    \begin{itemize}
+        \item $\alpha(t_1)=(0,5;0,5)$
+        \item $\alpha(t_2)=(1,5;0,5)$
+    \end{itemize}
+    Vetores do integrando para $t_1=0,5$:
+    \begin{itemize}
+        \item Tangente da curva: $\alpha'(t_1)=(1,1)$
+        \item Campo no ponto específico: $f(\alpha(t_1))=f(0,5;0,5)=(0,5;0)$
+    \end{itemize}
+    Vetores do integrando para $t_2=1,5$:
+    \begin{itemize}
+        \item Tangente da curva: $\alpha'(t_2)=(1,-1)$
+        \item Campo no ponto específico: $f(\alpha(t_2))=f(1,5;0,5)=(2,5;2)$
+    \end{itemize}
+    \textbf{Desenho computacional:} \\
+    Observação: os vetores estão representados em uma escala menor para melhor visualização.
+    \begin{center}
+    	\includegraphics[width=0.8\textwidth]{graficoq4apostol.png}
+    	\captionof{figure}{Desenho do campo e da curva.}
+    \end{center}
+    \textbf{Cálculo computacional da integral de linha:} \\
+    O valor da integral de linha, calculado computacionalmente usando a função scipy.integrate.quad, é: 1.3333, que é uma ótima aproximação para $\dfrac{4}{3}=1,333\dots$
+\end{solucao}
+\newpage
+\begin{exercicio}
+    Seção 10.5 Apostol - Exercício 9: Calcular o valor do integral de linha dado:
+    
+    $\displaystyle \int_C (x^2 - 2xy)dx + (y^2 - 2xy)dy$, onde $C$ é a parábola $y = x^2$ de $(-2, 4)$ a $(1, 1)$. \\ Desenhar em ambiente computacional o campo e o caminho. Resolver manualmente e computacionalmente a integral de linha. Escolha 2 (ou mais) pontos da curva para indicar ambos os vetores do integrando: tangente da curva e o campo no ponto específico. 
+\end{exercicio}
+\begin{solucao}
+    Perceba que podemos tomar o campo vetorial $f(x,y)=(x^2-2xy)\mathbf{i}+(y^2-2xy)\mathbf{j}$ e calcular a sua integral de linha ao longo da curva $\alpha(t)=(t,t^2)$. \\
+    \textbf{Resolução manual da integral de linha:} \\
+    Pela definição da integral de linha, calculamos:
+    $$\int f \cdot d\alpha=\int_{-2}^{1}f(\alpha(t))\cdot \alpha'(t)dt$$
+    $$=\int_{-2}^1f(t,t^2)\cdot (1,2t) dt$$
+    $$=\int_{-2}^1(t^2-2t^3, t^4-2t^3)(1,2t)dt$$
+    $$=\int_{-2}^1t^2-2t^3+2t^5-4t^4 dt$$
+    $$=\Biggr[\dfrac{t^3}{3}-\dfrac{2t^4}{4}+\dfrac{2t^6}{6}-\dfrac{4t^5}{5}  \Biggr]_{-2}^1$$
+    $$=\Biggr[\dfrac{t^3}{3}-\dfrac{t^4}{2}+\dfrac{t^6}{3}-\dfrac{4t^5}{5}  \Biggr]_{-2}^1$$
+    $$=\Biggr[\dfrac{1}{3}-\dfrac{1}{2}+\dfrac{1}{3}-\dfrac{4}{5}  \Biggr]-\Biggr[-\dfrac{8}{3}-\dfrac{16}{2}+\dfrac{64}{3}+\dfrac{128}{5}  \Biggr]$$
+    $$=\dfrac{2}{3}-\dfrac{1}{2}-\dfrac{4}{5}+\dfrac{8}{3}+8-\dfrac{64}{3}-\dfrac{128}{5}$$
+    $$=-\dfrac{1107}{30}=-\dfrac{369}{10}$$
+    \textbf{Escolha dos pontos e cálculo dos vetores do integrando (manual):} \\
+    Vamos tomar os pontos $t_1=-1$ e $t_2=0$. Dessa forma, temos: 
+    \begin{itemize}
+        \item $\alpha(t_1)=(-1,1)$
+        \item $\alpha(t_2)=(0,0)$
+    \end{itemize}
+    % Escolha 2 (ou mais) pontos da curva para indicar ambos os vetores do integrando: tangente da curva e o campo no ponto específico. 
+    Vetores do integrando para $t_1=-1$:
+    \begin{itemize}
+        \item Tangente da curva: $\alpha'(t_1)=(1,2t_1)=(1,-2)$
+        \item Campo no ponto específico: $f(\alpha(t_1))=f(-1,1)=(3,3)$
+    \end{itemize}
+    Vetores do integrando para $t_2=0$:
+    \begin{itemize}
+        \item Tangente da curva: $\alpha'(t_2)=(1,2t_2)=(1,0)$
+        \item Campo no ponto específico: $f(\alpha(t_2))=f(0,0)=(0,0)$
+    \end{itemize}
+    \textbf{Desenho feito computacionalmente:}
+    \begin{center}
+    	\includegraphics[width=0.8\textwidth]{q9apostol.png}
+    	\captionof{figure}{Desenho do campo e da curva.}
+    \end{center}
+    Observação: os vetores estão representados em uma escala menor para melhor visualização. \\
+    \textbf{Cálculo computacional da integral de linha:} \\
+    O valor da integral de linha, calculado computacionalmente usando a função scipy.integrate.quad, é: -36.9000, que é igual ao valor $-\dfrac{369}{10}=-36,9$ que encontramos.
+\end{solucao}
+\newpage
+
+\begin{exercicio} Seção 10.9 Apostol - Exercício 1 (\textbf{EXTRA}):
+    \begin{enumerate}
+    \item Um campo de forças $\mathbf{f}$, no espaço tridimensional, é definido por
+    $$
+    \mathbf{f}(x, y, z) = x\mathbf{i} + y\mathbf{j} + (xz - y)\mathbf{k}.
+    $$
+    Calcular o trabalho efetuado por esta força ao deslocar uma partícula de $(0, 0, 0)$ para $(1, 2, 4)$, ao longo do segmento de reta unindo estes dois pontos.
+\end{enumerate}
+\end{exercicio}
+\begin{solucao}
+O trabalho $W$ efetuado por um campo de forças $\mathbf{f}$ ao longo de uma curva $C$ é dado pelo integral de linha:
+$$
+W = \int_C \mathbf{f} \cdot d\mathbf{r} = \int_C(f_1,f_2,f_3)(dx,dy,dz) = \int_C f_1 dx + f_2 dy + f_3 dz.
+$$
+
+\textbf{Parametrização da Curva $C$:} \\
+O segmento de reta que liga o ponto inicial $A=(0, 0, 0)$ ao ponto final $B=(1, 2, 4)$ pode ser parametrizado por:
+$$
+\mathbf{r}(t) = A + t(B - A) = (0, 0, 0) + t(1-0, 2-0, 4-0) = (t, 2t, 4t),
+$$
+com $t$ variando no intervalo $[0, 1]$.
+
+As equações paramétricas são:
+$$
+x(t) = t, \quad y(t) = 2t, \quad z(t) = 4t.
+$$
+As diferenciais são:
+$$
+dx = dt, \quad dy = 2 dt, \quad dz = 4 dt.
+$$
+
+\textbf{Substituição no Campo $\mathbf{f}$} \\
+O campo $\mathbf{f}$ em termos do parâmetro $t$ é:
+$$
+\mathbf{f}(t) = (x(t))\mathbf{i} + (y(t))\mathbf{j} + (x(t)z(t) - y(t))\mathbf{k}
+$$
+$$
+\mathbf{f}(t) = (t)\mathbf{i} + (2t)\mathbf{j} + (t(4t) - 2t)\mathbf{k}
+$$
+$$
+\mathbf{f}(t) = t\mathbf{i} + 2t\mathbf{j} + (4t^2 - 2t)\mathbf{k}
+$$
+As componentes são:
+$$
+f_1 = t, \quad f_2 = 2t, \quad f_3 = 4t^2 - 2t.
+$$
+
+\textbf{Cálculo do Integral de Linha} \\
+Substituindo tudo na fórmula do trabalho:
+$$
+W = \int_0^1 \left[ f_1 \frac{dx}{dt} + f_2 \frac{dy}{dt} + f_3 \frac{dz}{dt} \right] dt
+$$
+$$
+W = \int_0^1 \left[ (t)(1) + (2t)(2) + (4t^2 - 2t)(4) \right] dt
+$$
+$$
+W = \int_0^1 \left[ t + 4t + 16t^2 - 8t \right] dt
+$$
+$$
+W = \int_0^1 \left[ 16t^2 - 3t \right] dt
+$$
+
+\textbf{Integração}
+$$
+W = \left[ \frac{16t^3}{3} - \frac{3t^2}{2} \right]_0^1
+$$
+$$
+W = \left( \frac{16(1)^3}{3} - \frac{3(1)^2}{2} \right) - \left( \frac{16(0)^3}{3} - \frac{3(0)^2}{2} \right)
+$$
+$$W = \frac{16}{3} - \frac{3}{2}$$
+$$W = \frac{23}{6}$$
+
+Portanto, o trabalho efetuado é ${\frac{23}{6}}$.
+
+\end{solucao}
+\newpage
+\begin{exercicio}
+    Seção 10.9 Apostol - Exercício 2: Determinar o trabalho total efectuado pela força $f(x, y) = (x^2 - y^2)\mathbf{i} + 2xy\mathbf{j}$ ao deslocar uma partícula (no sentido directo) percorrendo uma vez o quadrado definido pelos eixos coordenados e pelas rectas $x = a$ e $y = a$, $a > 0$.     
+
+\end{exercicio}
+\begin{solucao}
+    O trabalho total é a soma dos integrais de linha ao longo dos quatro segmentos da curva $C$, sendo $C$ a fronteira do quadrado com vértices $A(0, 0)$, $B(a, 0)$, $D(a, a)$ e $E(0, a)$.
+O sentido direto (anti-horário) significa que o percurso é $C = C_1 + C_2 + C_3 + C_4$.
+$$W = \oint_C \mathbf{f} \cdot d\mathbf{r} = \int_{C_1} + \int_{C_2} + \int_{C_3} + \int_{C_4}$$
+$$W = W_1 + W_2 + W_3 + W_4$$
+O integral de linha é $\int (x(t)^2 - y(t)^2)dx + 2x(t)y(t) dy$. \\
+
+\textbf{Caminho $C_1$:} de $(0,0)$ a $(a,0)$
+\begin{itemize}
+    \item Parametrização da curva: $x(t)=t$, $y(t)=0$, o parâmetro $t$ vai de $0$ até $a$.
+    \item Diferenciais: $dx=dt$, $dy=0$
+    \item Cálculo do trabalho:
+    $$W_1=\int_0^a t^2dt=\dfrac{a^3}{3}$$
+\end{itemize}
+
+\textbf{Caminho $C_2$:} de $(a,0)$ a $(a,a)$
+\begin{itemize}
+    \item Parametrização da curva: $x(t)=a$, $y(t)=t$, o parâmetro $t$ vai de $0$ até $a$.
+    \item Diferenciais: $dx=0$, $dy=dt$
+    \item Cálculo do trabalho:
+    $$W_2=\int_0^a (a^2-t^2)dx+2atdy=2a\int_0^a tdt=\dfrac{2a^3}{2}=a^3$$
+\end{itemize}
+
+\textbf{Caminho $C_3$:} de $(a,a)$ a $(0,a)$
+\begin{itemize}
+    \item Parametrização da curva: $x(t)=t$, $y(t)=a$, o parâmetro $t$ vai de $a$ até $0$.
+    \item Diferenciais: $dx=dt$, $dy=0$
+    \item Cálculo do trabalho:
+    $$W_3=\int_a^0 (t^2-a^2)dx+2atdy=\int_a^0(t^2-a^2)dt $$
+    $$W_3=\Biggr[ \dfrac{t^3}{3}-a^2t \Biggr]_a^0=-\Biggr(\dfrac{a^3}{3}-a^3 \Biggr)=\dfrac{2a^3}{3}$$
+\end{itemize}
+
+\textbf{Caminho $C_4$:} de $(0,a)$ a $(0,0)$
+\begin{itemize}
+    \item Parametrização da curva: $x(t)=0$, $y(t)=t$, o parâmetro $t$ vai de $a$ até $0$.
+    \item Diferenciais: $dx=0$, $dy=dt$
+    \item Cálculo do trabalho:
+    $$W_4=\int_a^0 (0-t^2)dx+2\cdot 0\cdot t  dy=\int_a^0 (0-t^2)\cdot 0+2\cdot 0\cdot t dt=0$$
+\end{itemize}
+Portanto, o trabalho total é: 
+$$W=W_1+W_2+W_3+W_4=\dfrac{a^3}{3}+a^3+\dfrac{2a^3}{3}=2a^3$$
+\end{solucao}
+\newpage
+\begin{exercicio}
+    Seção 10.9 Apostol - Exercício 8: Calcular a integral de linha, com respeito ao comprimento de arco:
+$$\int_C y^2 ds$$
+onde $C$ tem a equação vectorial
+$$\alpha(t) = a(t - \sin t)\mathbf{i} + a(1 - \cos t)\mathbf{j}, \quad 0 \le t \le 2\pi.$$
+
+\end{exercicio}
+\begin{solucao}
+    Temos as seguintes informações:
+    \begin{itemize}
+    \item $\varphi(x,y)=y^2$
+    \item $\alpha(t)=a(t - \sin t)\mathbf{i} + a(1 - \cos t)\mathbf{j}$
+    \item Pela informação anterior: $\alpha'(t)=(a(1-\cos(t)),a\sin t)$.
+    \end{itemize}
+    \textbf{Cálculo da norma de $\alpha'(t)$:} \\
+    $$\|\alpha'(t)\|=\sqrt{a^2(1-2\cos t+\cos^2t+\sin^2t)}$$
+    $$\|\alpha'(t)\|=\sqrt{a^2(2-2\cos t)}$$ 
+    $$\|\alpha'(t)\|=a\sqrt{2(1-\cos t)}$$ 
+    Pela definição de integral de linha com respeito ao comprimento de arco:
+    $$ \int_C\varphi ds=\int_a^b\varphi(\alpha(t))\|\alpha'(t)\|dt $$
+    $$=\int_0^{2\pi}(a(1-\cos t))^2 a\sqrt{2(1-\cos t)} dt$$
+    Pelas propriedades da integral definida:
+    $$=a^3\sqrt2\int_0^{2\pi}(1-\cos t)^{5/2} dt=2{a^3\sqrt2}\int_0^\pi(1-\cos 2t)^{5/2}dt$$
+    Fazendo a substituição ${1-\cos 2t}=2\sin^2t $:
+    $$=2{a^3\sqrt2}\int_0^\pi(2\sin^2t)^{5/2}dt$$
+    $$=2{a^3\sqrt2}\int_0^\pi4\sqrt2(\sin^5t)dt$$
+    $$=16a^3\int_0^\pi\sin^5t dt$$
+    $$=16a^3\int_0^\pi(1-\cos^2t)^2 \sin t dt$$
+    Tome $u=\cos t$:
+    $$\dfrac{du}{dt}=-\sin t \implies du=-\sin t dt$$
+    Novos limites de integração: 
+    \begin{itemize}
+        \item Limite superior: $\cos \pi=-1$
+        \item Limite inferior: $\cos 0 = 1$
+    \end{itemize}
+    $$=-16a^3\int_1^{-1}(1-u^2)^2 du$$
+    $$=16a^3\int_{-1}^1(1-u^2)^2 du$$
+    Como a função é par:
+    $$=32a^3\int_0^1 1-2u^2+u^4  du$$
+    $$=32a^3\Biggr( 1\cdot 1-\dfrac{2\cdot 1^3}{3}+\dfrac{1^5}{5} \Biggr)$$
+    $$=32a^3\Biggr( \dfrac{15-10+3}{15}\Biggr)=\dfrac{32\cdot 8 a^3}{15}=\dfrac{256a^3}{15}$$
+
+\end{solucao}
+
+\newpage
+\begin{exercicio} Seção 10.13 Apostol - Exercício 6: 
+    No espaço tridimensional um campo de forças $f$ define-se pela equação
+$$f(x, y, z) = y\mathbf{i} + z\mathbf{j} + yz\mathbf{k}.$$
+
+\begin{enumerate}
+    \item Determinar se $f$ é ou não conservativo
+    \item Calcular o trabalho realizado ao deslocar uma partícula ao longo da curva definida por
+    $$\alpha(t) = \cos t\mathbf{i} + \operatorname{sen} t\mathbf{j} + e^t\mathbf{k}$$
+    quando $t$ varia de 0 a $\pi$.
+\end{enumerate}
+\end{exercicio}
+\begin{solucao}
+    1. Sabemos que um campo é conservativo se ele admite uma função potencial $\nabla \varphi=f$. Temos $f=y\mathbf{i}+z\mathbf{j}+yz\mathbf{k}$, logo, pelo teorema 10.6 do apostol, devemos ter:
+    $$\dfrac{\partial f_y}{\partial x}=\dfrac{\partial f_x}{\partial y}$$
+    No entanto,
+    $$\dfrac{\partial f_y}{\partial x}=0\neq1=\dfrac{\partial f_x}{\partial y}$$
+    Portanto, $f$ não é um campo conservativo.
+    \\\\
+    2. Calculamos o trabalho da seguinte forma:
+    $$W=\int y(t)dx+z(t)dy+y(t)z(t)dz$$
+    \begin{itemize}
+        \item Parametrização da curva: $x(t)=\cos t$, $y(t)=\sin t$, $z(t)=e^t$
+        \item Diferenciais: $dx=-\sin t\cdot dt$, $dy=\cos t \cdot dt$, $dz=e^t\cdot dt$
+        \item Cálculo do trabalho:
+        $$W=\int_0^\pi(-\sin^2t+e^t\cos t+e^{2t}\sin t) dt$$
+    \end{itemize}
+    $$W=-\int_0^\pi\sin^2t dt+\int_0^\pi e^t\cos t dt+\int_0^\pi e^{2t}\sin t dt$$
+    Cálculo da primeira integral:
+    $$I_1=-\int_0^\pi\sin^2t dt=-\int_0^\pi\dfrac{1-\cos 2t}{2}dt$$
+    $$I_1=-\dfrac{1}{4}\int_0^{2\pi}1-\cos t dt$$
+    $$I_1=-\dfrac{1}{4}\Biggr[t-\sin t\Biggr]_0^{2\pi}=-\dfrac{1}{4}\Biggr( 2\pi-\sin 2\pi- 0+\sin 0 \Biggr)$$
+    $$I_1=-\dfrac{\pi}{2}$$
+    Cálculo da segunda integral:
+    $$I_2=\int e^t\cos t dt$$
+    Pelo método de integração por partes:
+    $$I_2=e^t\sin t-\int e^t\sin t dt$$
+    $$I_2=e^t\sin t-(-e^t\cos t+\int e^t\cos t dt)=e^t(\sin t+\cos t)-I_2 $$
+    $$I_2=\dfrac{e^t(\sin t+ \cos t)}{2}$$
+    Avaliando a integral em seus limites:
+    $$I_2=\Biggr[\dfrac{e^t(\sin t+ \cos t)}{2}\Biggr]_0^\pi=\dfrac{e^\pi\cdot -1}{2}-\Biggr(\dfrac{e^0 \cdot 1}{2}\Biggr)=\dfrac{-e^\pi-1}{2}$$
+    Cálculo da terceira integral:
+    $$I_3=\int e^{2t}\sin t dt$$
+    Pelo método de integração por partes:
+    $$I_3=-e^{2t}\cos t+2\int e^{2t}\cos t dt$$
+    $$I_3=-e^{2t}\cos t+2(e^{2t}\sin t - 2\int e^{2t}\sin t dt)=-e^{2t}\cos t+2e^{2t}\sin t-4I_3$$
+    $$I_3=\dfrac{e^{2t}(2\sin t-\cos t)}{5}$$
+    Avaliando a integral em seus limites:
+    $$I_3=\Biggr[\dfrac{e^{2t}(2\sin t-\cos t)}{5}\Biggr]_0^\pi=\dfrac{e^{2\pi}\cdot 1}{5}-\Biggr(\dfrac{e^0 \cdot -1}{5}\Biggr)=\dfrac{e^{2\pi}+1}{5}$$
+    Portanto, o trabalho da força é:
+    $$W=I_1+I_2+I_3$$
+    $$W=-\dfrac{\pi}{2}+\dfrac{-e^\pi-1}{2}+\dfrac{e^{2\pi}+1}{5}$$
+    $$W=\dfrac{-5\pi-5e^\pi-5+2e^{2\pi}+2}{10}$$
+    $$W=\dfrac{2e^{2\pi}-5e^\pi-5\pi-3}{10}$$
+\end{solucao}
+\newpage
+\begin{exercicio} Seção 10.18 Apostol - Exercício 3: 
+    Define-se um campo vectorial $f$, pela fórmula dada. Determinar se $f$ é ou não o gradiente de um campo escalar. Quando $f$ fôr um gradiente, determinar a correspondente função potencial $\phi$.
+
+$$f(x, y) = (2xe^y + y)\mathbf{i} + (x^2e^y + x - 2y)\mathbf{j}.$$
+\end{exercicio}
+\begin{solucao}
+    Seja $f(x, y) = P(x, y)\mathbf{i} + Q(x, y)\mathbf{j}$.
+    \begin{itemize}
+        \item $P(x, y) = 2xe^y + y$
+        \item $Q(x, y) = x^2e^y + x - 2y$
+    \end{itemize}
+
+    \textbf{Verificação se $f$ é um gradiente:}
+    
+    Pelo Teorema 10.6 do Apostol, se $f$ é um gradiente, ele deve satisfazer a condição $D_1 f_2(x) = D_2 f_1(x)$, ou seja, $\dfrac{\partial Q}{\partial x} = \dfrac{\partial P}{\partial y}$.
+    
+    Calculando as derivadas parciais cruzadas:
+    $$
+    \frac{\partial Q}{\partial x} = \frac{\partial}{\partial x}(x^2e^y + x - 2y) = 2xe^y + 1
+    $$
+    $$
+    \frac{\partial P}{\partial y} = \frac{\partial}{\partial y}(2xe^y + y) = 2xe^y + 1
+    $$
+    Como $\dfrac{\partial Q}{\partial x} = \dfrac{\partial P}{\partial y}$, o campo $f$ é um gradiente (conservativo) em $\mathbb{R}^2$, que é um conjunto convexo. \\ \\
+    \textbf{Cálculo da função potencial $\varphi$:}
+    Procuramos uma função $\varphi(x, y)$ tal que $\nabla\varphi = f$. Isso nos dá as duas condições:
+    \begin{enumerate}
+        \item $\dfrac{\partial\varphi}{\partial x} = P = 2xe^y + y$
+        \item $\dfrac{\partial\varphi}{\partial y} = Q = x^2e^y + x - 2y$
+    \end{enumerate}
+    
+    Vamos encontrar $\varphi$ integrando ambas as equações separadamente e, em seguida, comparando os resultados.\\
+
+    Integrando $P$ em relação a $x$: \\
+    $$\varphi(x, y) = \int P \, dx = \int (2xe^y + y) \, dx = x^2e^y + xy + g(y) $$
+    (A ``constante'' de integração $g(y)$ é uma função que pode depender de $y$, pois $y$ é tratado como constante na integração em $x$).\\
+
+    Integrando $Q$ em relação a $y$: \\
+    $$\varphi(x, y) = \int Q \, dy = \int (x^2e^y + x - 2y) \, dy = x^2e^y + xy - y^2 + h(x)$$
+    (A ``constante'' de integração $h(x)$ é uma função que pode depender de $x$, pois $x$ é tratado como constante na integração em $y$). \\
+    
+    Comparando os resultados: \\
+    As duas expressões de $\varphi$ devem ser iguais, pois ambas representam a mesma função potencial:
+    $${x^2e^y + xy + g(y)}= {x^2e^y + xy - y^2 + h(x)}$$
+    
+    Comparando os termos únicos em cada lado, podemos identificar as funções desconhecidas $g(y)$ e $h(x)$:
+    \begin{itemize}
+        \item Os termos comuns $x^2e^y$ e $xy$ já correspondem.
+        \item O termo restante do lado esquerdo, $g(y)$, deve ser igual aos termos restantes do lado direito que dependem de $y$. Logo, $g(y) = -y^2$.
+        \item O termo restante do lado direito, $h(x)$, deve ser igual aos termos restantes do lado esquerdo que dependem de $x$. Não há nenhum, logo ${h(x) = 0}$ (ou uma constante $C$).
+    \end{itemize}
+    
+    A função potencial $\varphi$ é a união de todos os termos identificados:
+    $$\varphi(x, y) = x^2e^y + xy - y^2 + C$$
+    Portanto, a função potencial é $\varphi(x, y) = x^2e^y + xy - y^2$.
+
+\end{solucao}
+\newpage
+\begin{exercicio} Seção 10.18 Apostol - Exercício 9: 
+    Define-se um campo vectorial $f$, pela fórmula dada. Determinar se $f$ é ou não o gradiente de um campo escalar. Quando $f$ fôr um gradiente, determinar a correspondente função potencial $\phi$.
+
+$$f(x, y, z) = 3y^4z^2\mathbf{i} + 4x^3z^2\mathbf{j} - 3x^2y^2\mathbf{k}.$$
+\end{exercicio}
+\begin{solucao}
+    Novamente pelo Teorema 10.6 do Apostol, sabemos que um campo $f = (f_1, f_2, f_3)$ só pode ser um gradiente se as suas derivadas parciais cruzadas forem iguais. \\
+    Vamos identificar as suas componentes:
+    \begin{itemize}
+        \item $f_1(x, y, z) = 3y^4z^2$
+        \item $f_2(x, y, z) = 4x^3z^2$
+        \item $f_3=-3x^2y^2$
+    \end{itemize}
+    Vamos testar a condição $D_2 f_1 = D_1 f_2$: \\
+    Calculamos a derivada de $f_1$ em relação a $y$:
+    $$\frac{\partial f_1}{\partial y} = \frac{\partial}{\partial y}(3y^4z^2) = (3z^2) \cdot (4y^3) = 12y^3z^2$$
+    Calculamos a derivada de $f_2$ em relação a $x$:
+    $$\frac{\partial f_2}{\partial x} = \frac{\partial}{\partial x}(4x^3z^2) = (4z^2) \cdot (3x^2) = 12x^2z^2$$
+    Comparando os resultados:
+    $$\frac{\partial f_2}{\partial x} \stackrel{?}{=} \frac{\partial f_1}{\partial y}$$
+    $$12x^2z^2 \neq 12y^3z^2$$
+    Como a condição de igualdade não é satisfeita, então $f$ não é o gradiente de um campo escalar.
+\end{solucao}
+\end{document}

@@ -1,0 +1,479 @@
+\documentclass[12pt, a4paper]{article} % ajustar as margens
+\usepackage{graphicx} % Required for inserting images
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}% símbolos matemáticos \mathbb
+\usepackage{amsthm}% ambientes de prova e teoremas
+\usepackage[a4paper, margin=2.5cm]{geometry} % Margens mais agradáveis
+\usepackage{indentfirst} % Indenta o primeiro parágrafo de uma seção
+\usepackage{mdframed} % texto cinza da definição
+\definecolor{mycolor}{rgb}{0,0,0}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{caption}
+\theoremstyle{definition}
+\newtheorem{exercicio}{Exercício}
+\newtcolorbox{solucao}[1][]{
+	enhanced,
+	breakable,
+	colback=pink!15!white,
+	colframe=pink!90!black,
+	fonttitle=\bfseries,
+	title=Solução,
+	boxrule=0.4pt,
+	arc=0pt,
+	outer arc=0pt,
+	coltitle=black
+}
+
+\title{Lista Integrais Múltiplos - Cálculo 2}
+\author{Lisandra Menezes Fagundes}
+\date{Data de entrega: 6 de novembro de 2025}
+
+\begin{document}
+
+\maketitle
+
+\begin{exercicio} Seção 11.9 Apostol - Exercício 2: \\
+    Calcule o integral duplo por integração repetida, admitindo a existência da integral:
+
+$$ \int_{Q} (x^3 + 3x^2y + y^3) \,dx \,dy, \quad \text{onde } Q = [0, 1] \times [0, 1]. $$
+\end{exercicio}
+\begin{solucao}
+    Para calcular essa integral nesse intervalo, vamos calcular primeiramente a integral interna em relação a $x$, tratando $y$ como uma constante, e, depois, a integral em relação a $y$:
+    \begin{align*}
+\int_0^1\int_0^1(x^3+3x^2y+y^3)\,dx\,dy&=\int_0^1\Biggr[\int_0^1x^3+3x^2y+y^3\,dx\Biggr]dy \\
+        &=\int_0^1\Biggr[\dfrac{x^4}{4}+3y\dfrac{x^3}{3}+y^3x \Biggr]_{x=0}^{x=1}dy \\
+        &=\int_0^1 \dfrac{1}{4}+y+y^3\, dy \\
+        &=\Biggr[\dfrac{y}{4}+\dfrac{y^2}{2}+\dfrac{y^4}{4} \Biggr]_{y=0}^{y=1} \\
+        &=\dfrac{1}{4}+\dfrac{1}{2}+\dfrac{1}{4} \\
+        &=1
+    \end{align*}
+\end{solucao}
+
+\begin{exercicio} Seção 11.9 Apostol - Exercício 13: \\
+Seja $f$ definida num retângulo $Q = [1, 2] \times [1, 4]$ do modo seguinte:
+\[
+f(x, y) = \begin{cases}
+(x + y)^{-2} & \text{se } x \le y \le 2x, \\
+0 & \text{nas restantes hipóteses.}
+\end{cases}
+\]
+Representar a parte de $Q$ na qual $f$ é não nula e calcular o valor do integral duplo $\iint_{Q} f$, suposto existir.
+\end{exercicio}
+\begin{solucao}
+    Vamos analisar a parte de $Q$ na qual $f$ é não nula, chamando de $R$ a região de integração que satisfaz as condições $1\leq x \leq 2,\, \,1\leq y\leq 4,\,\, x\leq y \leq 2x$:
+    \begin{center}
+    	\includegraphics[width=0.8\textwidth]{grafico_apostol_11_9_13.jpg}
+    	\captionof{figure}{Gráfico de $Q$ (em azul) e $R$ (em vermelho)}
+    \end{center}
+    Para calcular o valor do integral duplo $\iint_Q f$, basta calcularmos o valor do integral duplo $\iint_R f$, já que $f(x,y)=0$ em $Q$ fora da região $R$. Portanto, calculamos:
+    \begin{align*}
+        \iint_Q f(x,y)\, dx\, dy&=\iint_R(x+y)^{-2}\, dx\,dy \\
+        &=\int_1^2\Biggr[\int_x^{2x}(x+y)^{-2} \,dy\Biggr]\,dx \\
+        &=\int_1^2\Biggr[-(x+y)^{-1} \Biggr]_{y=x}^{y=2x}\,dx \\
+        &=\int_1^2\Biggr(-\dfrac{1}{3x}+\dfrac{1}{2x}\Biggr)\,dx \\
+        &=\dfrac{1}{6}\int_1^2\dfrac{1}{x}\,dx \\
+        &=\dfrac{1}{6}(\ln(2)-\ln(1)) \\
+        &=\dfrac{\ln(2)}{6}
+    \end{align*}
+\end{solucao}
+
+\begin{exercicio} Seção 11.15 Apostol - Exercício 2: \\
+    Esboce um desenho da região de integração e calcule o integral duplo:
+$$\iint_{S} (1 + x) \sin y \,dx \,dy, \quad \text{sendo } S \text{ o trapézio com vértices } (0, 0), (1, 0), (1, 2), (0, 1).$$
+\end{exercicio}
+\begin{solucao}
+    Desenho da região de integração:
+    \begin{center}
+    	\includegraphics[width=0.8\textwidth]{regiao_apostol_11_15_2.jpg}
+    	\captionof{figure}{Gráfico de $S$ (em azul)}
+    \end{center}
+    Como temos uma integral dupla de tipo I ($x$ está entre valores fixos e $y$ está em função de $x$), calculamos primeiramente a integral em relação a $y$:
+    \begin{align*}
+        \iint_S(1+x)\sin\,dx\,dy&=\int_0^1\Biggr[\int_0^{x+1}(1+x)\sin y\,dy\Biggr]dx \\
+        &=\int_0^1(1+x)\Biggr[-\cos y\Biggr]_{y=0}^{y=x+1}dx \\
+        &=\int_0^1(1+x)(1-\cos(x+1))\,dx \\
+        &=\int_0^11+x-\cos(x+1)-x\cos(x+1)\,dx \\
+        &=\int_0^1 1\,dx+\int_0^1 x\,dx-\int_0^1\cos(x+1)\,dx-\int_0^1x\cos(x+1) \\
+        &=1+\dfrac{1}{2}-(\sin(2)-\sin(1))-\int_0^1x\cos(x+1) \\
+        &=\dfrac{3}{2}+\sin(1)-\sin(2)-\int_0^1x\cos(x+1)
+    \end{align*}
+    Cálculo de $\int_0^1x\cos(x+1)$, pelo método de integração por partes:
+    \begin{align*}
+        \int x\cos(x+1)\,dx&=x\sin(x+1)-\int \sin(x+1)\,dx \\
+        &=x\sin(x+1)+\cos(x+1)
+    \end{align*}
+    Aplicando os limites da integração:
+    \begin{align*}
+        \int_0^1 x\cos(x+1)\,dx&=\Biggr[x\sin(x+1)+\cos(x+1) \Biggr]_0^1 \\
+        &=\sin(2)+\cos(2)-0\cdot \sin(1)-\cos(1) \\
+        &=\sin(2)+\cos(2)-\cos(1)
+    \end{align*}
+    Portanto, o resultado da integral é:
+    \begin{align*}
+        \iint_S(1+x)\sin\,dx\,dy &= \dfrac{3}{2}+\sin(1)-\sin(2)-\int_0^1x\cos(x+1) \\
+        &=\dfrac{3}{2}+\sin(1)-\sin(2)-(\sin(2)+\cos(2)-\cos(1)) \\
+        &=\dfrac{3}{2}+\cos(1)+\sin(1)-\cos(2)-2\sin(2)
+    \end{align*}
+\end{solucao}
+
+\begin{exercicio} Seção 11.15 Apostol - Exercício 19: \\
+    Ao calcular-se, por dupla integração, o volume $V$ do sólido situado abaixo do paraboloide $z = x^2 + y^2$ e acima de uma região $S$ do plano $XOY$, obteve-se a seguinte soma de integrais repetidos:
+\[
+V = \int_{0}^{1} \left[ \int_{0}^{y} (x^2 + y^2) \,dx \right] \,dy + \int_{1}^{2} \left[ \int_{0}^{2-y} (x^2 + y^2) \,dx \right] \,dy.
+\]
+Desenhar a região $S$ e exprimir $V$ por integrais repetidos nos quais a ordem de integração esteja invertida. Efectuar, também, a integração e calcular $V$.
+\end{exercicio}
+
+
+\begin{solucao}
+    Desenho da região S (soma das áreas azul e vermelha):
+    \begin{center}
+    	\includegraphics[width=0.8\textwidth]{Screenshot_20251106_101235_Samsung Notes.jpg}
+    	\captionof{figure}{Gráfico de $S$ (em azul e vermelho)}
+    \end{center}
+    Perceba que $S$ pode ser definida como $S=\{(x,y)\,|\,0\leq x\leq 1,\,x\leq y\leq 2-x \}$, o que torna a integral dupla uma integral de tipo I, ou seja, com o intervalo de $x$ fixo. Logo, podemos exprimir $V$ da seguinte forma: $$V=\int_0^1\Biggr[\int_x^{2-x}(x^2+y^2)\,dy\Biggr]\,dx$$
+Calculando $V$, obtemos:
+    \begin{align*}
+    V&=\int_0^1\Biggr[\int_x^{2-x}(x^2+y^2)\,dy\Biggr]\,dx \\
+    &=\int_0^1\Biggr[x^2y+\dfrac{y^3}{3}\Biggr]_{y=x}^{y=2-x}\,dx \\
+    &=\int_0^1x^2(2-x)+\dfrac{(2-x)^3}{3}-x^3-\dfrac{x^3}{3}\,dx \\
+    &=\int_0^1 \dfrac{3(2x^2-x^3)}{3}+\dfrac{8-12x+6x^2-x^3}{3}-\dfrac{3x^3}{3}-\dfrac{x^3}{3} \, dx \\
+    &=\int_0^1\dfrac{6x^2-3x^3+8-12x+6x^2-x^3-3x^3-x^3}{3}\,dx \\
+    &=\int_0^1\dfrac{-8x^3+12x^2-12x+8}{3}\,dx \\
+    &=\dfrac{1}{3}\Biggr[-\dfrac{8x^4}{4}+\dfrac{12x^3}{3}-\dfrac{12x^2}{2}+8x \Biggr]_0^1\\
+    &=\dfrac{1}{3}\Biggr[-2x^4+4x^3-6x^2+8x \Biggr]_0^1 \\
+    &=\dfrac{4}{3}
+    \end{align*}
+\end{solucao}
+\begin{exercicio} Seção 11.22 Apostol - Exercício 1: \\
+    \begin{enumerate}
+\item Aplicar o teorema de Green para calcular o integral de linha 
+\[ 
+\oint_C y^2 \,dx + x \,dy 
+\]
+quando:
+    \begin{enumerate}
+    \item[(a)] $C$ é o quadrado com vértices $(0, 0)$, $(2, 0)$, $(2, 2)$, $(0, 2)$.
+    \item[(b)] $C$ é o quadrado com vértices $(\pm 1, \pm 1)$.
+    \item[(c)] $C$ é o quadrado com vértices $(\pm 2, 0)$, $(0, \pm 2)$.
+    \item[(d)] $C$ é o círculo de raio 2 e centro na origem.
+    \item[(e)] $C$ tem a equação vetorial $\alpha(t) = 2 \cos^3 t \, \mathbf{i} + 2 \sin^3 t \, \mathbf{j}, \ 0 \le t \le 2\pi$.
+    \end{enumerate}
+\end{enumerate}
+\end{exercicio}
+
+\begin{solucao}
+    A relação de Green é dada pela seguinte fórmula:
+    $$\oint_C(Pdx+Qdy)=\iint_R\Big(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}  \Big)$$ 
+    Para essa integral de linha, temos $P=y^2$ e $Q=x$. \\
+    Portanto, $\dfrac{\partial Q}{\partial x}=1$ e $\dfrac{\partial P}{\partial y}=2y$\\
+    \textbf{(a) Região $C=[0,2]\times[0,2]$:}
+    \begin{align*}
+        \oint_C y^2~dx+x~dy&=\int_0^2\int_0^21-2y ~dxdy \\
+        &=\int_0^2\Biggr[x-2xy \Biggr]_{x=0}^{x=2}dy \\
+        &=\int_0^2 2-4y~dy \\
+        &=\Biggr[2y-2y^2\Biggr]_0^2 \\
+        &=-4
+    \end{align*}
+    \textbf{(b) Região $C=[-1,1]\times[-1,1]$:}
+    \begin{align*}
+        \oint_Cy^2~dx+x~dy&=\int_{-1}^1\int_{-1}^11-2y~dxdy \\
+        &=\int_{-1}^1\Biggr[x-2xy\Biggr]_{x=-1}^{x=1} dy \\
+        &=\int_{-1}^11-2y-(-1+2y) dy \\
+        &=\int_{-1}^12-4y~dy \\
+        &=\Biggr[2y-2y^2\Biggr]_{-1}^1 \\
+        &=2-2-(-2-2) \\
+        &=4
+    \end{align*}
+    \textbf{(c) Quadrado com vértices $(\pm2,0),~(0,\pm2)$:} \\
+    Primeiramente, vamos analisar a região de integração da função:
+    \begin{center}
+    	\includegraphics[width=0.8\textwidth]{11_22_1c.jpg}
+    	\captionof{figure}{Gráfico de $S$ e $R$}
+    \end{center}
+    Perceba que podemos separar essa região em duas regiões $R$ e $S$, sendo $R=\{(x,y)~|~-2<y<0,~-y-2<x<y+2\}$ e $S=\{(x,y)~|~0<y<2,~y-2<x<2-y\}$. Para calcular a integral de linha usando o Teorema de Green, vamos integrá-las separadamente:
+    \begin{align*}
+        \oint_Cy^2~dx+x~dy&=\iint_R1-2y~dxdy+\iint_S1-2y~dxdy \\
+        &=\int_{-2}^0\int_{-y-2}^{y+2}1-2y~dx~dy+\int_0^2\int_{y-2}^{2-y}1-2y~dx~dy \\
+        &=\int_{-2}^0\Biggr[x-2xy\Biggr]_{x=-y-2}^{x=y+2}dy+\int_0^2\Biggr[x-2xy\Biggr]_{x=y-2}^{x=2-y}dy \\
+        &=\int_{-2}^0y+2-2(y+2)y-(-y-2-2(-y-2)y)~dy\\&+\int_0^2 2-y -2(2-y)y-(y-2-2(y-2)y)~dy \\
+        &=\int_{-2}^0 -4y^2-6y+4~dy+\int_0^24y^2-10y+4 ~dy\\
+        &=\Biggr[-\dfrac{4y^3}{3}-3y^2+4y\Biggr]_{-2}^0+\Biggr[\dfrac{4y^3}{3}-5y^2+4y\Biggr]_0^2 \\
+        &=-(\dfrac{32}{3}-12-8)+(\dfrac{32}{3}-20+8) \\
+        &=8
+    \end{align*}
+    \textbf{(d) Círculo de raio 2 e centro na origem, dado por $C=\{(x,y),~x^2+y^2\leq 4\}$:} \\
+    Para resolver essa questão, vamos usar coordenadas polares: 
+    \begin{itemize}
+        \item $x=r\cos(\theta)$
+        \item $y=r\sin(\theta)$
+    \end{itemize}
+    Novos limites de integração:
+
+    \begin{itemize}
+        \item $0\leq r\leq 2$
+        \item $0\leq \theta\leq2\pi$
+    \end{itemize}
+    O elemento de área diferencial, em coordenadas polares, é:
+    \begin{align*}
+        dx~dy&=|J|dr~d\theta \\
+        &=\begin{vmatrix}
+        \dfrac{\partial x}{\partial r} & \dfrac{\partial x}{\partial\theta} \\
+        \dfrac{\partial y}{\partial r} & \dfrac{\partial y}{\partial\theta}
+        \end{vmatrix}
+        dr~d\theta \\
+        &=\begin{vmatrix}
+            \cos\theta & -r\sin\theta \\
+            r\sin\theta & \cos\theta
+        \end{vmatrix} dr~d\theta \\
+        &=r~dr~d\theta
+    \end{align*}
+    Portanto, pelo Teorema de Green, calculamos:
+    \begin{align*}
+        \oint_Cy^2~dx+x~dy&=\int_0^{2\pi}\int_0^2 (1-2(r\sin\theta)) ~r~dr~d\theta \\
+        &=\int_0^{2\pi}\int_0^2 r-2r^2\sin\theta~dr~d\theta \\
+        &=\int_0^{2\pi}\Biggr[\dfrac{r^2}{2}-\dfrac{2r^3\sin\theta}{3}  \Biggr]_{r=0}^{r=2}  ~d\theta \\
+        &=\int_0^{2\pi}2-\dfrac{16\sin\theta}{3}~d\theta \\
+        &=\Biggr[2\theta+\dfrac{16\cos\theta}{3}  \Biggr]_0^{2\pi} \\
+        &=4\pi+\dfrac{16}{3}-2\cdot 0-\dfrac{16}{3} \\
+        &=4\pi
+    \end{align*}
+    \textbf{(e) C tem a equação vetorial $\alpha(t)=(2\cos^3t,~2\sin^3t)$, para $0\leq t\leq 2\pi$:}
+    A curva $C$ é dada pela equação vetorial:
+    \begin{itemize}
+        \item $x(t)=2\cos^3t$
+        \item $y(t) = 2 \sin^3 t$
+    \end{itemize}
+    Esta é a equação paramétrica de uma astroide. Podemos encontrar sua equação cartesiana:
+    \begin{itemize}
+        \item $(x/2)^{1/3} = \cos t$
+        \item $(y/2)^{1/3} = \sin t$. Usando a identidade $\cos^2 t + \sin^2 t = 1$, obtemos:
+    \end{itemize}
+    $$((x/2)^{1/3})^2 + ((y/2)^{1/3})^2 = 1 \implies (x/2)^{2/3} + (y/2)^{2/3} = 1$$
+    
+    $$x^{2/3} + y^{2/3} = 2^{2/3}$$
+    A região $R=\{(x,y)~|~x^{2/3}+y^{2/3}\leq2^{2/3}\}$ é a área total delimitada por esta astroide.
+    Vamos, agora, separar nossa integral dupla em duas partes:
+    $$I=\iint_R(1-2y)~dA=\iint_R1~dA-2\iint_Ry~dA$$
+    Para a segunda integral, temos essa região de integração: 
+    \begin{center}
+	\includegraphics[width=0.5\textwidth]{geogebra1.png}
+	\captionof{figure}{Região de integração: astroide}
+    \end{center}
+    Onde podemos fixar $-2\leq x \leq 2$ e escrever $y$ em função de $x$:
+    \begin{align*}
+        x^{2/3}+y^{2/3}\leq2^{2/3} \\
+        y^{2/3} \leq 2^{2/3}-x^{2/3} \\
+        -(2^{2/3}-x^{2/3})\leq y \leq 2^{2/3}-x^{2/3}
+    \end{align*}
+    Portanto, essa é uma região de tipo I. Para facilitar os cálculos, vamos tomar a variável $a=2^{2/3}-x^{2/3}$. Calculando a integral dupla, obtemos:
+    \begin{align*}
+        \iint_Ry~dA&=\int_{-2}^2\int_{-a}^ay\,dy\,dx \\
+        &=\int_{-2}^2\Biggr[\frac{y^2}{2}\Biggr]_{-a}^adx \\
+        &=\int_{-2}^2\dfrac{a^2}{2}-\dfrac{(-a)^2}{2}dx \\
+        &=0
+    \end{align*}
+    Portanto, a integral $I_2=0$. Portanto, basta calcularmos a área do astroide, dada pela primeira integral.
+    \\
+    Podemos novamente usar o teorema de Green para calcular a área do astroide, usando $A=\oint_Cx~dy$. \\
+    Temos $x=2\cos^3t$ e $y = 2 \sin^3 t \implies dy = 2 \cdot (3 \sin^2 t) \cdot \cos t \, dt = 6 \sin^2 t \cos t \, dt$. Substituindo isso na integral, temos:
+    \begin{align*}
+    A&=\int_0^{2\pi}2\cos^3t\cdot6\sin^2t\cos t\,dt \\
+    &=12\int_0^{2\pi}\cos^2t\cdot\cos^2t\cdot\sin^2t\,dt \\
+    &=12\int_0^{2\pi}\dfrac{1+\cos(2t)}{2}\cdot\Big(\frac{1}{4}\sin^2(2t)\Big)\,dt \\
+    &=\dfrac{3}{2}\int_0^{2\pi}\sin^2(2t)+\sin^2(2t)\cos(2t)\,dt \\
+    &=\dfrac{3}{2}\int_0^{2\pi}\sin^2(2t)\,dt+\dfrac{3}{2}\int_0^{2\pi}\sin^2(2t)\cos(2t)\,dt
+    \end{align*}
+    Resolvendo cada uma das integrais: \\
+    Integral 1) Usando  $\sin^2(u) = \frac{1 - \cos(2u)}{2} \implies \sin^2(2t) = \frac{1 - \cos(4t)}{2}$:
+    \begin{align*}
+        I_1&= \frac{3}{2} \int_0^{2\pi} \left(\frac{1 - \cos(4t)}{2}\right) \, dt \\
+        &= \frac{3}{4} \left[ t - \frac{\sin(4t)}{4} \right]_0^{2\pi} \\
+        &= \frac{3}{4} \left( (2\pi - 0) - (0 - 0) \right) = \frac{3}{4}(2\pi) = \frac{3\pi}{2}
+    \end{align*}
+    Integral 2) Usando a substituição $u = \sin(2t)$, $du = 2\cos(2t) \, dt$, os limites $t=0$ e $t=2\pi$ se tornam $u=0$ e $u=0$. Logo, a integral de $u^2$ de $0$ a $0$ é $0$, portanto, $I_2=0$. \\
+    Finalmente, calculamos:
+    $$\oint_Cy^2~dx+x~dy=I_1+I_2=\dfrac{3\pi}{2}$$
+\end{solucao}
+
+
+\begin{exercicio} Exercício Extra: \\
+    Descreva com suas palavras o Teorema de Green, escolha um exemplo de uso e ilustre (pode ser esboço a mão)
+\end{exercicio}
+%% imagem
+
+
+
+
+\begin{solucao}
+
+O Teorema de Green é um importante resultado que estabelece uma equivalência direta entre a \textbf{integral de linha} sobre uma curva fechada simples $C$ (percorrida no sentido anti-horário) e uma \textbf{integral dupla} sobre a região plana $D$ delimitada por essa curva. \\
+O teorema nos diz que: 
+$$\oint_C(Pdx+Qdy)=\iint_D\Big(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}  \Big) \, dA$$ 
+
+O lado esquerdo, $\oint_C P \, dx + Q \, dy$, mede a \textbf{circulação} total de um campo vetorial $ (P,Q)$ ao longo da fronteira $C$. O lado direito, $\iint_D ... \, dA$, soma todos os \textbf{giros microscópicos} (o rotacional 2D) em cada ponto dentro da região $D$.
+
+Esse giro microscópico, $\left( \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} \right)$, é o giro líquido resultante em cada ponto infinitesimal. Ele é composto pela soma de duas variações:
+\begin{itemize}
+	\item $\frac{\partial Q}{\partial x}$: A variação da componente vertical ($Q$) na direção horizontal ($x$), que tende a causar um giro anti-horário.
+	\item $\frac{\partial P}{\partial y}$: A variação da componente horizontal ($P$) na direção vertical ($y$), que tende a causar um giro horário.
+\end{itemize}
+O teorema funciona porque, ao somar (integrar) todos esses giros líquidos internos, as bordas adjacentes de giros opostos se cancelam mutuamente, restando apenas o efeito líquido que é sentido na fronteira externa $C$. \\
+Esse cancelamento de giros é ilustrado na figura abaixo:
+
+\begin{center}
+	\includegraphics[width=0.7\textwidth]{Screenshot_20251106_095411_Samsung Notes.jpg}
+	\captionof{figure}{Cancelamento interno do Teorema de Green na Elipse}
+\end{center}
+
+Uma das aplicações úteis do teorema de Green é para o \textbf{cálculo de área} de figuras planas. Vamos tomar como exemplo a elipse $C$ (com eixos $a$ e $b$) e calcular sua área $D$.
+
+Primeiro, escolhemos $P$ e $Q$ tais que $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=1$. Uma escolha simétrica e conveniente é $P = -y/2$ e $Q = x/2$.
+
+Com isso, a integral dupla da área se torna uma integral de linha:
+$$ \text{Área}(D) = \iint_D 1 \, dA = \oint_C \left(-\frac{y}{2} dx + \frac{x}{2} dy \right) = \frac{1}{2} \oint_C (x \, dy - y \, dx)$$
+
+Agora, parametrizamos a elipse $C$ (sentido anti-horário, $t$ de $0$ a $2\pi$):
+\begin{itemize}
+	\item $x = a \cos(t) \implies dx = -a \sin(t) \, dt$
+	\item $y = b \sin(t) \implies dy = b \cos(t) \, dt$
+\end{itemize}
+
+Finalmente, substituímos tudo na integral de linha e resolvemos:
+\begin{align*}
+	\text{Área} &= \frac{1}{2} \int_0^{2\pi} \Big[ (a \cos(t))(b \cos(t) \, dt) - (b \sin(t))(-a \sin(t) \, dt) \Big] \\
+	&= \frac{1}{2} \int_0^{2\pi} \Big[ ab \cos^2(t) \, dt + ab \sin^2(t) \, dt \Big] \\
+	&= \frac{1}{2} \int_0^{2\pi} ab \Big( \cos^2(t) + \sin^2(t) \Big) \, dt \\
+	&= \frac{ab}{2} \int_0^{2\pi} 1 \, dt \ \\
+	&= \frac{ab}{2} \left[ t \right]_0^{2\pi} \\
+	&= \frac{ab}{2} (2\pi - 0) \\
+	&= \pi ab
+\end{align*}
+
+Dessa forma, chegamos à conhecida fórmula da área da elipse, $\pi ab$, usando o Teorema de Green.
+\end{solucao}
+
+
+\begin{exercicio} Seção 11.28 Apostol - Exercício 3: \\
+Fazer um desenho da região $S$ e exprimir o integral duplo 
+\[ \iint_S f(x, y) \,dx \,dy \]
+por integrais repetidos em coordenadas polares, para a região:
+\[
+S = \{(x, y) \mid a^2 \le x^2 + y^2 \le b^2 \}, \quad \text{onde } 0 < a < b.
+\]
+\end{exercicio}
+
+\begin{solucao}
+    Esse é o desenho da região $S$:
+    \begin{center}
+    	\includegraphics[width=0.7\textwidth]{11_28_ex3.jpg}
+    	\captionof{figure}{Gráfico de $S$}
+    \end{center}
+    Para exprimir o integral duplo por integrais repetidos em coordenadas polares, basta fazer a troca de variáveis:
+    \begin{itemize}
+        \item $x=r\cos(\theta)$
+        \item $y=r\sin(\theta)$
+    \end{itemize}
+    Novos limites de integração:
+    \begin{itemize}
+        \item $a\leq r\leq b$
+        \item $0\leq \theta\leq2\pi$
+    \end{itemize}
+    O elemento de área diferencial, em coordenadas polares, é:
+    \begin{align*}
+        dx~dy&=|J|dr~d\theta \\
+        &=\begin{vmatrix}
+        \dfrac{\partial x}{\partial r} & \dfrac{\partial x}{\partial\theta} \\
+        \dfrac{\partial y}{\partial r} & \dfrac{\partial y}{\partial\theta}
+        \end{vmatrix}
+        dr~d\theta \\
+        &=\begin{vmatrix}
+            \cos\theta & -r\sin\theta \\
+            r\sin\theta & \cos\theta
+        \end{vmatrix} dr~d\theta \\
+        &=r~dr~d\theta
+    \end{align*}
+    Portanto, podemos escrever:
+    \begin{align*}
+        \iint_Sf(x,y)~dx~dy&=\int_0^{2\pi}\int_a^bf(r\cos\theta,r\sin\theta)~r~dr~d\theta
+    \end{align*}
+\end{solucao}
+
+\begin{exercicio} Seção 11.28 Apostol - Exercício 7: \\
+Mudar o integral para coordenadas polares e calcular o seu valor. (A letra $a$ representa uma constante positiva.)
+\[
+\int_{0}^{a} \left[ \int_{0}^{x} \sqrt{x^2 + y^2} \,dy \right] \,dx.
+\]
+\end{exercicio}
+
+\begin{solucao}
+    Primeiramente, vamos identificar a região $S$ definida pelos limites da integral: 
+    \begin{center}
+    	\includegraphics[width=0.8\textwidth]{Screenshot_20251106_101716_Samsung Notes.jpg}
+    	\captionof{figure}{Gráfico de $S$ (em azul e vermelho)}
+    \end{center}
+
+    Essa é uma integral de tipo I, e os limites em coordenadas cartesianas são:
+    \begin{itemize}
+        \item $0\leq x \leq a$
+        \item $0\leq y \leq x$
+    \end{itemize}
+    Vamos, agora fazer a conversão para coordenadas polares $(r,\theta)$:
+    \begin{itemize}
+        \item $x=r\cos\theta$
+        \item $y=r\sin\theta$
+        \item Diferencial de área: $dA=|J|dr~d\theta=r~dr~d\theta$
+    \end{itemize}
+    Novos limites de integração:
+    \begin{itemize}
+        \item \textbf{Ângulo ($\theta$):} A região começa no eixo $x$, onde $\theta=0$, e termina na linha $y=x$, em coordenadas polares, isto é $r\sin\theta=\cos\theta \implies \tan\theta=1\implies \theta=\frac{\pi}{4}$. Portanto, os limites para $\theta$ são $0\leq\theta\leq\frac{\pi}{4}$.
+        \item \textbf{Raio ($r$):} O raio $r$ começa na origem e se estende até atingir a fronteira da região. Como a fronteira que limita $r$ é a linha vertical $x=a$, devemos ter $r\cos\theta=a\implies r=\frac{a}{\cos\theta}\implies r=a\sec\theta$. Portanto, os limites para $r$ são $0\leq r\leq a\sec\theta$.
+    \end{itemize}
+    Por fim, reescrevendo a integral:
+    \begin{align*}
+        \iint_S\sqrt{x^2+y^2}~dA &=\int_{\theta=0}^{\theta=\pi/4}\int_{r=0}^{r=a\sec\theta}\sqrt{r^2(\cos^2\theta+\sin^2\theta)}(r~dr~d\theta) \\
+        &=\int_0^{\pi/4}\int_0^{a\sec\theta}r^2~dr~d\theta \\
+        &=\int_0^{\pi/4}\Biggr[\int_0^{a\sec\theta}r^2~dr\Biggr]~d\theta \\
+        &=\int_0^{\pi/4}\frac{a^3\sec^3\theta}{3}~d\theta \\
+        &=a^3/3\int_0^{\pi/4}\sec^3\theta~d\theta
+    \end{align*}
+    Podemos resolver essa integral pelo método da integração por partes:
+    \begin{align*}
+        I=\int\sec^3\theta~d\theta&=\int\sec^2\cdot\sec\theta~d\theta \\
+        &=\int(\tan\theta)'\cdot\sec\theta~d\theta \\
+        &=\tan\theta\sec\theta-\int\tan\theta\cdot(\sec\theta\tan\theta)~d\theta \\
+        %tg^2=sec^2-1
+        &=\tan\theta\sec\theta-\int \sec\theta(\sec^2\theta-1)~d\theta \\
+        &=\tan\theta\sec\theta-\int \sec^3\theta~d\theta+\int\sec\theta ~d\theta \\
+        I&=\tan\theta\sec\theta-I+\ln|\sec\theta+\tan\theta| \\
+        2I&=\tan\theta\sec\theta+\ln|\sec\theta+\tan\theta| \\
+        I&=\frac{1}{2}(\tan\theta\sec\theta+\ln|\sec\theta+\tan\theta|)
+    \end{align*}
+    Portanto, temos:
+    \begin{align*}
+        \iint_S\sqrt{x^2+y^2}~dA&=\frac{a^3}{3}\Biggr[\frac{1}{2}(\tan\theta\sec\theta+\ln|\sec\theta+\tan\theta|)\Biggr]_0^{\pi/4} \\
+        &=\frac{a^3}{6}\Biggr[\tan\theta\sec\theta+\ln|\sec\theta+\tan\theta|\Biggr]_0^{\pi/4}
+    \end{align*}
+    Avaliando no limite superior ($\theta = \pi/4$): 
+    \begin{itemize}
+        \item $\sec(\pi/4) = \sqrt{2}$ 
+        \item $\tan(\pi/4) = 1$
+        \item Valor: $(\sqrt{2})(1) + \ln|\sqrt{2} + 1| = \sqrt{2} + \ln(\sqrt{2} + 1)$
+    \end{itemize}
+    
+    Avaliando no limite inferior ($\theta = 0$):
+    \begin{itemize}
+        \item $\sec(0) = 1$
+        \item $\tan(0) = 0$
+        \item Valor: $(1)(0) + \ln|1 + 0| = 0 + \ln(1) = 0$
+    \end{itemize}
+    
+    Subtraindo os valores:
+    $$= \frac{a^3}{6} \left[ \sqrt{2} + \ln(\sqrt{2} + 1)\right]$$
+\end{solucao}
+
+\end{document}

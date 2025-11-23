@@ -1,0 +1,457 @@
+\documentclass[12pt, a4paper]{article} % ajustar as margens
+\usepackage{graphicx} % Required for inserting images
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath}
+\usepackage{amssymb}% símbolos matemáticos \mathbb
+\usepackage{amsthm}% ambientes de prova e teoremas
+\usepackage[a4paper, margin=2.5cm]{geometry} % Margens mais agradáveis
+\usepackage{indentfirst} % Indenta o primeiro parágrafo de uma seção
+\usepackage{mdframed} % texto cinza da definição
+\definecolor{mycolor}{rgb}{0,0,0}
+\usepackage[most]{tcolorbox}
+\usepackage{xcolor}
+\usepackage{caption}
+\theoremstyle{definition}
+\newtheorem{exercicio}{Exercício}
+\newtcolorbox{solucao}[1][]{
+	enhanced,
+	breakable,
+	colback=pink!15!white,
+	colframe=pink!90!black,
+	fonttitle=\bfseries,
+	title=Solução,
+	boxrule=0.4pt,
+	arc=0pt,
+	outer arc=0pt,
+	coltitle=black
+}
+
+\title{Lista Integrais de Superfície - Cálculo 2}
+\author{Lisandra Menezes Fagundes}
+\date{Data de entrega: 20 de novembro de 2025}
+
+\begin{document}
+
+\maketitle
+
+\begin{exercicio} Seção 12.4 ex  4: \\
+    Seja $S$ a superfície de revolução definida pela equação vetorial:
+$$ \mathbf{r}(u, v) = u \cos v \, \mathbf{i} + u \sin v \, \mathbf{j} + f(u) \, \mathbf{k} $$
+onde $(u, v)$ variam sobre um domínio $T$ e $f$ é uma função diferenciável.
+
+\begin{enumerate}
+    \item[(a)] Elimine os parâmetros $u$ e $v$ para obter a equação Cartesiana da superfície $S$ (em termos de $x, y, z$ e $f$).
+    
+    \item[(b)] Calcule o produto vetorial fundamental $\frac{\partial \mathbf{r}}{\partial u} \times \frac{\partial \mathbf{r}}{\partial v}$ em termos de $u$, $v$ e $f'(u)$.
+    
+    \item[(c)] Represente esta superfície em um ambiente computacional. 
+\end{enumerate}
+\end{exercicio}
+
+\begin{solucao}
+    (a) Pela equação vetorial, temos que $x^2+y^2=u^2\cos^2 v+u^2\sin^2v=u^2 \implies u^2=\pm\sqrt{x^2+y^2}$. Assumindo, sem perda de generalidade, $u\geq0$, $z=f(u)=f(\sqrt{x^2+y^2})$, o que de fato é a equação cartesiana de uma superfície de revolução, já que $z$ depende somente da distância $\sqrt{x^2+y^2}$ até o eixo $z$. \\
+    (b) Cálculo do produto vetorial fundamental:
+    \begin{align*}
+        \dfrac{\partial \mathbf{r}}{\partial u} \times \dfrac{\partial \mathbf{r}}{\partial v}&= \begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+\cos v & \sin v & f'(u) \\
+-u\sin v & u\cos v & 0
+\end{vmatrix} \\
+    &=-u\sin v\cdot f'(u) \mathbf{j}+u\cos^2v\mathbf{k}-(-u\sin^2v\mathbf{k}+u\cos v\cdot f'(u)\mathbf{i}) \\
+    & =-u\cos v\cdot f'(u)~\mathbf{i}-u\sin v\cdot f'(u)~\mathbf{j}+u~\mathbf{k}
+    \end{align*}
+    \\
+    (c) Segue representação da superfície tomando o paraboloide $f(u)=u^2$:
+    \begin{center}
+    	\includegraphics[width=0.8\textwidth]{12_4_4paraboloide.png}
+    	\captionof{figure}{Superfície de Revolução}
+    \end{center}
+\end{solucao}
+\
+
+\begin{exercicio} Seção 12.6 ex 6: \\
+    Calcular a área da porção da superfície cônica $x^2 + y^2 = z^2$ situada acima de $XOY$ e limitada pela esfera $x^2 + y^2 + z^2 = 2ax$.
+\end{exercicio}
+\begin{solucao}
+    Para calcular a área da superfície cônica limitada pela esfera, vamos usar a fórmula da área de uma superfície dada por $z=f(x,y)$: \\
+    Isolando $z$:
+    $$x^2+y^2=z^2\implies f(x,y)=z=\sqrt{x^2+y^2}\text{, pois } z\ge 0$$
+    Cálculo da área:
+    \begin{align*}
+        A(S)&=\iint_D\sqrt{1+(\frac{\partial f}{\partial x})^2+(\frac{\partial f}{\partial y})^2}~dA\\
+        &\text{Cálculo das derivadas parciais:} \\
+        \frac{\partial f}{\partial x}&=\frac{2x}{2\sqrt{x^2+y^2}}=\frac{x}{\sqrt{x^2+y^2}} \\
+        \frac{\partial f}{\partial y}&=\frac{2y}{2\sqrt{x^2+y^2}}=\frac{y}{\sqrt{x^2+y^2}} \\
+        &\text{Logo, temos:} \\
+        A(S)&=\iint_D\sqrt{1+\frac{x^2}{x^2+y^2}+\frac{y^2}{x^2+y^2}}~dA \\
+        &=\iint_D\sqrt{2}~dA \\
+        &=\sqrt{2}\iint_DdA
+    \end{align*}
+    O termo $\iint_D dA$ é simplesmente a área da região de projeção $D$. Agora, devemos encontrar a área dessa região $D$. A região $D$ é a projeção no plano $xy$ da interseção entre o cone e a esfera.
+    \begin{align*}
+        x^2+y^2+z^2=2ax &\implies x^2+y^2+(x^2+y^2)=2ax \\
+        &\implies x^2+y^2 = ax \\
+        &\text{Completando quadrados para x:} \\
+        &\implies (x-\frac{a}{2})^2+y^2=\frac{a^2}{4}\\
+    \end{align*}
+    Essa é a equação de um círculo centrado em $(a/2, 0)$ e com raio $r=a/2$. \\
+    Sabendo que sua área é dada por $\pi r^2=\pi\frac{a^2}{4}$, temos:
+    $$A(S)=\sqrt{2}\iint_DdA=\dfrac{\pi\sqrt{2}a^2}{4}$$
+    Segue representação gráfica do problema:
+    \begin{center}
+    	\includegraphics[width=0.8\textwidth]{image3.png}
+    	\captionof{figure}{Superfície cônica limitada pela esfera}
+    \end{center}
+
+\end{solucao}
+
+
+\
+
+\begin{exercicio} Seção 12.10 ex 1: \\
+    Seja $S$ a semi-esfera $x^2 + y^2 + z^2 = 1, z \ge 0$ e $\mathbf{F}(x, y, z) = x\mathbf{i} + y\mathbf{j}$. Seja $\mathbf{n}$ o vetor normal unitário exterior a $S$. Calcular o valor do integral de superfície
+$$
+\iint_S \mathbf{F} \cdot \mathbf{n} \, dS,
+$$
+utilizando:
+
+\begin{itemize}
+    \item[(a)] a representação vetorial $\mathbf{r}(u, v) = \sin u \cos v \, \mathbf{i} + \sin u \sin v \, \mathbf{j} + \cos u \, \mathbf{k}$,
+    \item[(b)] a representação explícita $z = \sqrt{1 - x^2 - y^2}$,
+\end{itemize}
+\end{exercicio}
+
+\begin{solucao} 
+    \textbf{(a) Cálculo da integral usando a representação vetorial} \\
+    Pela definição de integral de superfície, temos:
+    \begin{align*}
+        \iint_{r(T)}\textbf{F}\cdot \textbf{n}~dS&=\iint_T\textbf{F}[r(u,v)]\cdot \textbf{N}~du~dv \\
+        &=\iint_T\textbf{F}[r(u,v)]\cdot \Big\|\frac{\partial r}{\partial u}\times \frac{\partial r}{\partial v}\Big\| ~du~dv
+    \end{align*}
+    Cálculo de \textbf{N}:
+    \begin{itemize}
+        \item $\dfrac{\partial r}{\partial u}=(\cos u\cos v, \cos u\sin v, -\sin u)$
+        \item $\dfrac{\partial r}{\partial v}=(-\sin u\sin v, \sin u \cos v, 0)$
+    \end{itemize}
+    \begin{align*}
+        &\det\begin{vmatrix}
+        \mathbf{i} & \mathbf{j} &\mathbf{k} \\
+        \cos u\cos v & \cos u\sin v & -\sin u \\
+        -\sin u\sin v & \sin u\cos v & 0
+    \end{vmatrix} \\
+    &=\sin^2u\sin v~\mathbf{j}+\cos^2v\sin u\cos u~\mathbf{k}+\sin^2v\cos u\sin u~\mathbf{k}+\sin^2u\cos v\mathbf{i} \\
+    &=\sin^2u\cos v ~\mathbf{i} + \sin^2u\sin v~\mathbf{j}+\sin u\cos u~\mathbf{k}
+    \end{align*}
+    Cálculo de $\mathbf{F}[r(u,v)]$:
+    \begin{align*}
+        \mathbf{F}[r(u,v)]&=(\sin u\cos v, \sin u\sin v)
+    \end{align*}
+    Cálculo do integrando:
+    \begin{align*}
+        \mathbf{F}[r(u,v)]\cdot\mathbf{N}&=(\sin u\cos v, \sin u\sin v, 0)(\sin^2u\cos v, \sin^2u\sin v, \sin u\cos u) \\
+        &=\sin^3u\cos^2v+\sin^3u\sin^2v \\
+        &=\sin^3u
+    \end{align*}
+    Cálculo da região T: \\
+    Perceba inicialmente que a coordenada $v$, que é o ângulo de rotação no plano $xy$, deve varrer todo o plano, logo, $v\in[0,2\pi]$. \\
+    Para a coordenada $u$, como estamos trabalhando com a semiesfera $z\ge 0$, então $u\in[0,\pi/2]$. \\
+    Portanto, nossa integral se torna:
+    \begin{align*}
+        \iint_S \mathbf{F} \cdot \mathbf{n} \, dS &= \int_0^{\pi/2}\int_0^{2\pi}\sin^3u~dv~du \\
+        &=\int_0^{2\pi}\Biggr[v\sin^3u\Biggr]_{v=0}^{v=2\pi}~du \\
+        &=2\pi\int_0^{2\pi}\sin^3u~du
+    \end{align*}
+    Cálculo da integral $\int\sin^3x~dx$:
+    \begin{align*}
+        \int\sin^3x~dx&=\int\sin^2x~\sin x~dx \\
+        &=\int(1-\cos^2x)~\sin x~dx \\
+        \text{Substituição: } &u=\cos x,~du=-\sin x~dx \\
+        &=-\int(1-u^2)~du \\
+        &=\Biggr[\dfrac{u^3}{3}-u\Biggr] \\
+        &=\Biggr[\dfrac{\cos^3x}{3}-\cos x\Biggr]
+    \end{align*}
+    Finalmente, resolvemos:
+    \begin{align*}
+        \iint_S \mathbf{F} \cdot \mathbf{n} \, dS &=2\pi\Biggr[\cos^3x/3-\cos x\Biggr]_0^{\pi/2} \\
+        &=2\pi(0-(1/3-1)) \\
+        &=2\pi(2/3) \\
+        &=\dfrac{4\pi}{3}
+    \end{align*}
+
+    \textbf{(b) Cálculo da integral usando a representação explícita} \\
+    Dada a superfície explícita $z = \sqrt{1 - x^2 - y^2}$, o vetor normal $\mathbf{N}$ é dado por:
+    $$
+    \mathbf{N} = -\frac{\partial z}{\partial x}\mathbf{i} - \frac{\partial z}{\partial y}\mathbf{j} + \mathbf{k}
+    $$
+    Cálculo das derivadas parciais:
+    \begin{itemize}
+        \item $\dfrac{\partial z}{\partial x} = \dfrac{-2x}{2\sqrt{1 - x^2 - y^2}} = -\dfrac{x}{z}$
+        \item $\dfrac{\partial z}{\partial y} = \dfrac{-2y}{2\sqrt{1 - x^2 - y^2}} = -\dfrac{y}{z}$
+    \end{itemize}
+    Assim, o vetor normal exterior (com componente $z$ positiva) é:
+    \begin{align*}
+        \mathbf{N} &= -\left(-\dfrac{x}{z}\right)\mathbf{i} - \left(-\dfrac{y}{z}\right)\mathbf{j} + \mathbf{k} \\
+        &= \left( \dfrac{x}{z}, \dfrac{y}{z}, 1 \right)
+    \end{align*}
+    Cálculo do integrando $\mathbf{F} \cdot \mathbf{N}$:
+    \begin{align*}
+        \mathbf{F} \cdot \mathbf{N} &= (x, y, 0) \cdot \left(\dfrac{x}{z}, \dfrac{y}{z}, 1\right) \\
+        &= \dfrac{x^2}{z} + \dfrac{y^2}{z} \\
+        &= \dfrac{x^2 + y^2}{\sqrt{1 - x^2 - y^2}}
+    \end{align*}
+    Montagem da integral sobre a região $D$ (disco unitário $x^2+y^2 \le 1$):
+    \begin{align*}
+        \iint_S \mathbf{F} \cdot \mathbf{n} \, dS &= \iint_D \dfrac{x^2 + y^2}{\sqrt{1 - x^2 - y^2}} \, dA
+    \end{align*}
+    Utilizando coordenadas polares:
+    \begin{itemize}
+        \item $x^2 + y^2 = r^2$
+        \item $dA = r \, dr \, d\theta$
+        \item $D = \{ (r, \theta) \mid 0 \le r \le 1, 0 \le \theta \le 2\pi \}$
+    \end{itemize}
+    \begin{align*}
+        \iint_S \mathbf{F} \cdot \mathbf{n} \, dS &= \int_0^{2\pi} \int_0^1 \dfrac{r^2}{\sqrt{1 - r^2}} \, r \, dr \, d\theta \\
+        &= \int_0^{2\pi} d\theta \cdot \int_0^1 \dfrac{r^3}{\sqrt{1 - r^2}} \, dr \\
+        &= 2\pi \int_0^1 \dfrac{r^3}{\sqrt{1 - r^2}} \, dr
+    \end{align*}
+    Cálculo da integral $\int \frac{r^3}{\sqrt{1-r^2}} dr$: \\
+    \text{Substituição: } $u = 1 - r^2 \implies du = -2r \, dr \implies r \, dr = -\dfrac{du}{2}$ \\
+    Além disso, $r^2 = 1 - u$. Ajustando os limites: $r=0 \to u=1$ e $r=1 \to u=0$.
+    \begin{align*}
+        \int_0^1 \dfrac{r^2}{\sqrt{1 - r^2}} r \, dr &= \int_1^0 \dfrac{1 - u}{\sqrt{u}} \left(-\dfrac{du}{2}\right) \\
+        &= \dfrac{1}{2} \int_0^1 (u^{-1/2} - u^{1/2}) \, du \\
+        &= \dfrac{1}{2} \Biggr[ 2u^{1/2} - \dfrac{2}{3}u^{3/2} \Biggr]_0^1 \\
+        &= \dfrac{1}{2} \left( 2 - \dfrac{2}{3} \right) = \dfrac{1}{2} \left( \dfrac{4}{3} \right) = \dfrac{2}{3}
+    \end{align*}
+    Finalmente, resolvemos:
+    \begin{align*}
+        \iint_S \mathbf{F} \cdot \mathbf{n} \, dS &= 2\pi \left( \dfrac{2}{3} \right) \\
+        &= \dfrac{4\pi}{3}
+    \end{align*}
+    
+\end{solucao}
+
+\
+
+\begin{exercicio}
+    Seção 12.13 ex 2 \\
+    Seja $\mathbf{F}$ o campo vetorial dado por
+$$
+\mathbf{F}(x, y, z) = y\mathbf{i} + z\mathbf{j} + x\mathbf{k}
+$$
+e seja $S$ a porção do paraboloide $z = 1 - x^2 - y^2$ com $z \ge 0$. Considere $\mathbf{n}$ como a normal unitária a $S$ com componente segundo $OZ$ não negativa.
+
+Transforme a integral de superfície
+$$
+\iint_S (\text{rot } \mathbf{F}) \cdot \mathbf{n} \, dS
+$$
+em uma integral de linha recorrendo ao Teorema de Stokes e, em seguida, calcule o valor da integral.
+\end{exercicio}
+
+\begin{solucao}
+     \textbf{Transformação para Integral de Linha (Teorema de Stokes)} \\
+     O Teorema de Stokes estabelece que:
+    $$\iint_S (\text{rot } \mathbf{F}) \cdot \mathbf{n} \, dS = \oint_C \mathbf{F} \cdot d\mathbf{r} $$
+    onde $C$ é a curva fronteira de $S$.
+
+\textbf{1. Identificação da Curva Fronteira $C$:} \\
+ A superfície $S$ é a porção do paraboloide $z = 1 - x^2 - y^2$ com $z \ge 0$. A fronteira $C$ ocorre em $z=0$:
+ $$
+ 0 = 1 - x^2 - y^2 \implies x^2 + y^2 = 1
+ $$
+ A curva $C$ é o círculo unitário no plano $xy$.
+
+ \textbf{2. Parametrização e Orientação:} \\
+ Como a normal $\mathbf{n}$ tem componente $z$ não negativa (aponta para cima), $C$ deve ser percorrida no sentido anti-horário.
+ \begin{itemize}
+\item $\mathbf{r}(t) = \cos t \, \mathbf{i} + \sin t \, \mathbf{j} + 0 \, \mathbf{k}, \quad 0 \le t \le 2\pi$
+\item $d\mathbf{r} = (-\sin t \, \mathbf{i} + \cos t \, \mathbf{j} + 0 \, \mathbf{k}) \, dt$
+ \end{itemize}
+
+\textbf{3. Cálculo do Integrando $\mathbf{F} \cdot d\mathbf{r}$:} \\
+O campo $\mathbf{F}$ na curva $C$ ($x=\cos t, y=\sin t, z=0$) é:
+ $$
+ \mathbf{F}(\mathbf{r}(t)) = \sin t \, \mathbf{i} + 0 \, \mathbf{j} + \cos t \, \mathbf{k}
+ $$
+ \begin{align*}
+ \mathbf{F} \cdot d\mathbf{r} &= (\sin t)(-\sin t) + (0)(\cos t) + (\cos t)(0) \, dt \\
+ &= -\sin^2 t \, dt
+ \end{align*}
+
+ \textbf{4. Cálculo da Integral de Linha:} \\ Utilizamos a identidade $\sin^2 t = \dfrac{1 - \cos(2t)}{2}$.
+ \begin{align*}
+\iint_S (\text{rot } \mathbf{F}) \cdot \mathbf{n} \, dS &= \int_0^{2\pi} (-\sin^2 t) \, dt \\
+&= -\frac{1}{2} \int_0^{2\pi} (1 - \cos(2t)) \, dt \\
+&= -\frac{1}{2} \Biggr[ t - \frac{\sin(2t)}{2} \Biggr]_0^{2\pi} \\
+&= -\frac{1}{2} \left[ \left( 2\pi - \frac{\sin(4\pi)}{2} \right) - (0) \right] \\
+&= -\frac{1}{2} (2\pi) \\
+&= -\pi
+ \end{align*}
+\end{solucao}
+
+\
+
+\begin{exercicio} Seção 12.15 ex 1.a e 1.c: \\
+    Para cada um dos campos vectoriais seguintes determinar a matriz jacobiana e calcular o rotacional e a divergência.
+\begin{itemize}
+    \item[(a)] $\mathbf{F}(x, y, z) = (x^2 + yz)\mathbf{i} + (y^2 + xz)\mathbf{j} + (z^2 + xy)\mathbf{k}$
+    \item[(c)] $\mathbf{F}(x, y, z) = (z + \sin y)\mathbf{i} - (z - x \cos y)\mathbf{j}$
+\end{itemize}
+\end{exercicio}
+
+\begin{solucao}
+ \textbf{Resolução do Exercício 12.15} \\
+Para cada campo vetorial $\mathbf{F} = (F_1, F_2, F_3)$, calcularemos a Matriz Jacobiana ($J_{\mathbf{F}}$), o Rotacional ($\text{rot } \mathbf{F}$) e a Divergência ($\text{div } \mathbf{F}$).
+
+\begin{center}
+ $J_{\mathbf{F}} = \begin{pmatrix}
+ \frac{\partial F_1}{\partial x} & \frac{\partial F_1}{\partial y} & \frac{\partial F_1}{\partial z} \\
+ \frac{\partial F_2}{\partial x} & \frac{\partial F_2}{\partial y} & \frac{\partial F_2}{\partial z} \\
+ \frac{\partial F_3}{\partial x} & \frac{\partial F_3}{\partial y} & \frac{\partial F_3}{\partial z}
+ \end{pmatrix}, \quad \text{div } \mathbf{F} = \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z}$
+ \end{center}
+
+
+\textbf{(a)} $\mathbf{F}(x, y, z) = (x^2 + yz)\mathbf{i} + (y^2 + xz)\mathbf{j} + (z^2 + xy)\mathbf{k}$ \\
+$F_1 = x^2 + yz, \quad F_2 = y^2 + xz, \quad F_3 = z^2 + xy$
+
+\textbf{1. Matriz Jacobiana ($J_{\mathbf{F}}$)}
+$$
+J_{\mathbf{F}} = \begin{pmatrix}
+\frac{\partial F_1}{\partial x} & \frac{\partial F_1}{\partial y} & \frac{\partial F_1}{\partial z} \\
+\frac{\partial F_2}{\partial x} & \frac{\partial F_2}{\partial y} & \frac{\partial F_2}{\partial z} \\
+ \frac{\partial F_3}{\partial x} & \frac{\partial F_3}{\partial y} & \frac{\partial F_3}{\partial z}
+ \end{pmatrix} = \begin{pmatrix}
+ 2x & z & y \\
+ z & 2y & x \\
+y & x & 2z
+ \end{pmatrix}
+ $$
+
+ \textbf{2. Rotacional ($\text{rot } \mathbf{F}$)}
+ \begin{align*}
+\text{rot } \mathbf{F} &= \left( \frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z} \right) \mathbf{i} - \left( \frac{\partial F_3}{\partial x} - \frac{\partial F_1}{\partial z} \right) \mathbf{j} + \left( \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} \right) \mathbf{k} \\
+ &= (x - x) \mathbf{i} - (y - y) \mathbf{j} + (z - z) \mathbf{k} \\
+ &= \mathbf{0}
+ \end{align*}
+
+\textbf{3. Divergência ($\text{div } \mathbf{F}$)}
+\begin{align*}
+\text{div } \mathbf{F} &= \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z} \\
+&= 2x + 2y + 2z \\
+&= 2(x + y + z)
+\end{align*}
+
+
+\textbf{(c)} $\mathbf{F}(x, y, z) = (z + \sin y)\mathbf{i} - (z - x \cos y)\mathbf{j}$ \\
+$F_1 = z + \sin y, \quad F_2 = x \cos y - z, \quad F_3 = 0$
+
+\textbf{1. Matriz Jacobiana ($J_{\mathbf{F}}$)}
+$$
+J_{\mathbf{F}} = \begin{pmatrix}
+\frac{\partial F_1}{\partial x} & \frac{\partial F_1}{\partial y} & \frac{\partial F_1}{\partial z} \\
+\frac{\partial F_2}{\partial x} & \frac{\partial F_2}{\partial y} & \frac{\partial F_2}{\partial z} \\
+\frac{\partial F_3}{\partial x} & \frac{\partial F_3}{\partial y} & \frac{\partial F_3}{\partial z}
+\end{pmatrix} = \begin{pmatrix}
+0 & \cos y & 1 \\
+\cos y & -x \sin y & -1 \\
+0 & 0 & 0
+ \end{pmatrix}
+$$
+
+\textbf{2. Rotacional ($\text{rot } \mathbf{F}$)}
+\begin{align*}
+\text{rot } \mathbf{F} &= \left( \frac{\partial F_3}{\partial y} - \frac{\partial F_2}{\partial z} \right) \mathbf{i} - \left( \frac{\partial F_3}{\partial x} - \frac{\partial F_1}{\partial z} \right) \mathbf{j} + \left( \frac{\partial F_2}{\partial x} - \frac{\partial F_1}{\partial y} \right) \mathbf{k} \\
+ &= (0 - (-1)) \mathbf{i} - (0 - 1) \mathbf{j} + (\cos y - \cos y) \mathbf{k} \\
+&= 1\mathbf{i} + 1\mathbf{j} + 0\mathbf{k} \\
+&= \mathbf{i} + \mathbf{j}
+\end{align*}
+
+\textbf{3. Divergência ($\text{div } \mathbf{F}$)}
+\begin{align*}
+\text{div } \mathbf{F} &= \frac{\partial F_1}{\partial x} + \frac{\partial F_2}{\partial y} + \frac{\partial F_3}{\partial z} \\
+&= 0 + (-x \sin y) + 0 \\
+&= -x \sin y
+\end{align*}
+\end{solucao}
+
+
+
+\begin{exercicio} EXTRA - Seção 12.6 ex 3: \\
+    Calcular a área da superfície da esfera $x^2 + y^2 + z^2 = a^2$, situada no interior do cilindro $x^2 + y^2 = ay$, com $a > 0$.
+\end{exercicio}
+
+\begin{solucao}
+    A superfície é a esfera $x^2 + y^2 + z^2 = a^2$. Podemos descrever o topo da esfera como $z = f(x, y) = \sqrt{a^2 - x^2 - y^2}$. \\
+    \textbf{Cálculo do integrando:}
+    A fórmula para a área de superfície é:
+    $$A = \iint_D \sqrt{1 + \left(\frac{\partial z}{\partial x}\right)^2 + \left(\frac{\partial z}{\partial y}\right)^2} \, dA$$
+    Primeiro, calculamos as derivadas parciais: \\
+    $$\frac{\partial z}{\partial x} = \dfrac{1}{2\sqrt{a^2-x^2-y^2}}\cdot-2x = \frac{-x}{\sqrt{a^2 - x^2 - y^2}}=\dfrac{-x}{z}$$
+    $$\frac{\partial z}{\partial y} = \dfrac{1}{2\sqrt{a^2-x^2-y^2}}\cdot-2y =  \frac{-y}{\sqrt{a^2 - x^2 - y^2}}=\dfrac{-y}{z}$$
+    Agora, calculamos o integrando:
+    $$\sqrt{1+\Big(\dfrac{-x}{z}\Big)^2+\Big(\dfrac{-y}{z}\Big)^2}=\sqrt{\dfrac{z^2}{z^2}+\dfrac{x^2}{z^2}+\dfrac{y^2}{z^2}}=\sqrt{\dfrac{a^2}{z^2}}=\dfrac{a}{z}$$
+    O cilindro $x^2 + y^2 = ay$ corta duas áreas idênticas na esfera: uma no hemisfério superior ($z > 0$) e uma no hemisfério inferior ($z < 0$). Vamos calcular a área da parte superior e multiplicar por 2.
+    $$A = 2 \iint_D \frac{a}{\sqrt{a^2 - x^2 - y^2}} \, dA$$
+    \textbf{Região de Integração D:} \\
+    A equação do cilindro é $x^2+y^2=ay$. Completando quadrados para $y$, temos:
+    $$ x^2+y^2-ay=0 \implies x^2+(y-\frac{a}{2})^2=\frac{a^2}{4} $$
+    Essa é a equação de um círculo no plano $xy$, com centro em $(0,\frac{a}{2})$ e raio $r=\dfrac{a}{2}$
+    \textbf{Conversão para coordenadas polares:}
+    \begin{itemize}
+        \item $x=r\cos \theta$
+        \item $y = r\sin \theta$
+        \item $x^2+y^2=r^2$
+        \item $dA=r~dr~d\theta$
+        \item Integrando: $\dfrac{a}{\sqrt{a^2-r^2}}$
+        \item Região $D$: $r^2=a(r\cdot\sin\theta)\implies r=a\sin\theta$
+    \end{itemize}
+    O círculo $D$ está no semiplano $y\geq0$, logo, $\sin\theta\ge 0\implies 0\leq \theta \leq \pi$. O raio vai de $r=0$ até a borda do círculo $r=a\sin\theta$. \\
+    Dessa forma, podemos calcular a integral completa:
+    \begin{align*}
+    A=2\int_0^\pi\int_0^{a\sin\theta}\Big(\dfrac{a}{\sqrt{a^2-r^2}}\Big)~r~dr~d\theta
+    \end{align*}
+    Pela substituição $u=a^2-r^2$, $du=-2r~dr$:
+    \begin{align*}
+        \int\dfrac{ar}{\sqrt{a^2-r^2}}dr&=\int\dfrac{a}{\sqrt{u}}\cdot -1/2~du \\
+        &=-a\int \dfrac{u^{-1/2}}{2}~du \\
+        &=-a[u^{1/2}] \\
+        &=-a\sqrt{a^2-r^2}
+    \end{align*}
+    Aplicando os limites $r=0$ e $r=a\sin\theta$:
+    \begin{align*}
+        &\Big[-a\sqrt{a^2-r^2}\Big]_0^{a\sin\theta} \\
+        &= [-a \sqrt{a^2 - r^2}]_{0}^{a \sin \theta} \\
+        &= \left(-a \sqrt{a^2 - (a \sin \theta)^2}\right) - \left(-a \sqrt{a^2 - 0^2}\right) \\
+        &=-a\sqrt{a^2(1-\sin^2\theta)}+a^2 \\
+        &=-a^2|\cos\theta|+a^2 \\
+        &=a^2(1-|\cos\theta|)
+    \end{align*}
+    Calculada nossa integral superior, temos:
+    \begin{align*}
+        A&=2\int_0^\pi a^2(1-| \cos\theta|)~d\theta \\
+    \end{align*}
+    Precisamos dividir a integral em $0$ a $\pi/2$ (onde $\cos \theta > 0$) e $\pi/2$ a $\pi$ (onde $\cos \theta < 0$). \\
+    $$A = 2a^2 \left[ \int_{0}^{\pi/2} (1 - \cos \theta) \, d\theta + \int_{\pi/2}^{\pi} (1 - (-\cos \theta)) \, d\theta \right]$$
+    
+    $$A = 2a^2 \left[ [\theta - \sin \theta]_{0}^{\pi/2} + [\theta + \sin \theta]_{\pi/2}^{\pi} \right]$$
+    Calculando cada parte:
+    \begin{itemize}
+    \item $[\theta - \sin \theta]_{0}^{\pi/2} = (\frac{\pi}{2} - \sin(\frac{\pi}{2})) - (0 - \sin 0) = (\frac{\pi}{2} - 1)$
+    
+    \item $[\theta + \sin \theta]_{\pi/2}^{\pi} = (\pi + \sin \pi) - (\frac{\pi}{2} + \sin(\frac{\pi}{2})) = (\pi + 0) - (\frac{\pi}{2} + 1) = (\frac{\pi}{2} - 1)$
+    \end{itemize}
+    Somando as partes: 
+    $$A = 2a^2 \left[ (\frac{\pi}{2} - 1) + (\frac{\pi}{2} - 1) \right]$$
+    $$A = 2a^2 [\pi - 2]$$ 
+    $$A = 2(\pi - 2)a^2$$
+    \begin{center}
+    	\includegraphics[width=0.8\textwidth]{image2_esferacilindro.png}
+    	\captionof{figure}{Esfera no interior de um cilindro}
+    \end{center}
+\end{solucao}
+
+
+\end{document}
